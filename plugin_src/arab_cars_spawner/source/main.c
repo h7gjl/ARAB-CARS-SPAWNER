@@ -16,7 +16,7 @@ typedef int32_t (*PadOpenFn)(int32_t, int32_t, int32_t, void *);
 typedef int32_t (*PadReadStateFn)(int32_t, OrbisPadData *);
 typedef int32_t (*PadCloseFn)(int32_t);
 
-static int __atomic_store_n(&g_stop_requested, 0, __ATOMIC_RELEASE);
+static int g_stop_requested = 0;
 static int g_thread_started = 0;
 static OrbisPthread g_input_thread;
 static int g_pad_handle = -1;
@@ -123,7 +123,7 @@ int32_t attr_public plugin_load(int32_t argc, const char *argv[])
     (void)argc;
     (void)argv;
 
-    g_stop_requested = 0;
+    __atomic_store_n(&g_stop_requested, 0, __ATOMIC_RELEASE);
     g_thread_started = 0;
 
     final_printf("[ARAB CARS SPAWNER] GoldHEN plugin_load reached.\n");
