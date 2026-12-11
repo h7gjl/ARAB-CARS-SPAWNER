@@ -8,11 +8,12 @@
 - خيط مستقل للمراقبة مع علم إيقاف ذري وانتظار الخيط عند `plugin_unload`.
 
 ## التحقق البرمجي
-- نجح بناء PRX بحجم 4,036 بايت في:
-  https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48697460653
-- نجحت اختبارات النواة المحمولة في:
-  https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48697460693
-- تعديل التحقق من اتصال اليد أُضيف بعد ذلك، ويجري بناء commit الجديد في GitHub Actions.
+- نجح بناء PRX بحجم 4,046 بايت:
+  https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48698102055
+- نجحت اختبارات النواة المحمولة:
+  https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48698102041
+- أثر PRX:
+  https://api.github.com/repos/h7gjl/ARAB-CARS-SPAWNER/actions/artifacts/16479653259/zip
 
 ## حدود هذه المرحلة
 - الإشعار ليس Overlay داخل اللعبة.
