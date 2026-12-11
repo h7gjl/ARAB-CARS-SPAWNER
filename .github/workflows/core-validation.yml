@@ -14,8 +14,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate build script syntax
-        run: bash -n build_pkg.sh
+      - name: Validate build script and prototype syntax
+        run: bash -n build_pkg.sh && node --check prototype/app.js
       - name: Validate vehicle catalog schema and asset claims
         run: python3 -m unittest discover -s tools -p 'test_*.py' -v && python3 tools/validate_vehicle_catalog.py
       - name: Build and test through Makefile
