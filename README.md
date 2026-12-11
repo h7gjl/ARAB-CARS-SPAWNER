@@ -77,3 +77,4 @@ make device-prx
 - [VOID vehicle spawner function audit](VOID_VEHICLE_SPAWNER_AUDIT_AR.md)
 
 - [Exact requested vehicle asset policy](EXACT_VEHICLE_ASSET_POLICY_AR.md)
+- [NeoGen PS4 vehicle conversion audit](NEOGEN_PS4_VEHICLE_CONVERSION_AUDIT_AR.md)
