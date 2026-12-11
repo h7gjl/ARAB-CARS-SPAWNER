@@ -18,6 +18,13 @@
 
 **لا يوجد PKG نهائي.** لا يوجد حتى الآن native invoker أو frame hook مثبت لنسخة CUSA00419 1.57، ولا ملفات المركبات المطلوبة، ولا تطبيق PS4/GP4.
 
+## آخر بناء آلي موثّق
+- Commit: `371b570ecbbd7759cd8f7de15714bf033df6a3e0`
+- [نتيجة بناء GoldHEN PRX](https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48701218209): نجح بتاريخ 2026-12-11.
+- اسم الأثر: `arab-cars-spawner-prx-bootstrap`، الحجم: 4,046 بايت.
+- SHA-256: `8fe332491e66b02751207b591a89f5774a5c16f47768d5ed555928a98d728af0`.
+- هذا الأثر هو مراقب أزرار تجريبي فقط، وليس مود منيو ولا PKG تثبيت. لا تثبّته باعتباره النسخة النهائية.
+
 ## تقارير المشروع
 - [INPUT_MONITOR_STATUS_AR.md](INPUT_MONITOR_STATUS_AR.md)
 - [CUSA00419_PORT_AUDIT_AR.md](CUSA00419_PORT_AUDIT_AR.md)
