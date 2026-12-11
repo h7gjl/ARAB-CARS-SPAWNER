@@ -97,3 +97,18 @@ https://github.com/h7gjl/ARAB-CARS-SPAWNER/blob/ps4-source-audit-and-host-tests/
 - Core validation: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48711414065
 - EBOOT tests: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48711414211
 - PRX build: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48711406497
+
+
+## تحديث إضافي — 11 ديسمبر 2026
+
+تمت إضافة طبقتين محمولتين مستقلتين عن واجهة PS4:
+- `MenuController`: يعالج فتح القائمة وإغلاقها والتنقل والتأكيد والرجوع اعتماداً على أوامر التحكم.
+- `MenuViewSnapshot`: ينتج لقطة عرض compact تحتوي العنوان والعناصر المرئية والعنصر المحدد ومؤشر بداية النافذة، لتستخدمها لاحقاً طبقة رسم فعلية.
+- أضيفت اختبارات منفصلة للحالتين، وربطت ملفات المصدر والاختبارات في CMake.
+
+التحقق الآلي:
+- تشغيل Core validation رقم 191 اكتمل بنجاح بعد إضافة متحكم القائمة واختباراته.
+- تشغيل Core validation رقم 198 أُطلق بعد إضافة نموذج العرض واختباراته، وحالته عند التوثيق: queued؛ لا تُعد نتيجته نجاحاً قبل اكتماله.
+- اختبارات أدوات EBOOT على commit متحكم القائمة اكتملت بنجاح.
+
+**حدود ما أُنجز:** هذه طبقات منطقية قابلة للاختبار على الكمبيوتر. لا توجد حتى الآن طبقة رسم GNM/PS4 متصلة بها، ولا Backend Spawn، ولا موديلات PS4 للسيارات. لذلك لم يتغير وضع PKG النهائي: ما زال محجوباً ولا يوجد ملف تثبيت نهائي.
