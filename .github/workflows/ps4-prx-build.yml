@@ -1,6 +1,13 @@
 name: GoldHEN PRX build
 
 on:
+  push:
+    branches: [ps4-source-audit-and-host-tests]
+    paths:
+      - "plugin_src/**"
+      - "common/**"
+      - "Makefile"
+      - ".github/workflows/ps4-prx-build.yml"
   pull_request:
     branches: [main]
     paths:
