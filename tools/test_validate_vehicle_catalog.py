@@ -37,6 +37,11 @@ class VehicleCatalogTests(unittest.TestCase):
         data["vehicles"][0]["game_spawn_name"] = "made_up"
         self.assertTrue(any("unknown keys" in e for e in validate_catalog(data)))
 
+    def test_unsafe_vehicle_ids_are_rejected(self):
+        data = copy.deepcopy(self.catalog)
+        data["vehicles"][0]["id"] = 'car"><script>'
+        self.assertTrue(any("lowercase letters" in e for e in validate_catalog(data)))
+
 
 if __name__ == "__main__":
     unittest.main()
