@@ -1,0 +1,9 @@
+{
+  "profile": "default",
+  "menu_toggle": {
+    "combination": ["TRIANGLE", "SQUARE"],
+    "order_independent": true,
+    "status": "configuration_only"
+  },
+  "notes_ar": "هذا تعريف للإعداد المطلوب فقط، ولا يلتقط أزرار يد التحكم حاليا."
+}
