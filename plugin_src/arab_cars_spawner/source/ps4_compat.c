@@ -5,6 +5,9 @@
  */
 #include <unistd.h>
 
+/* Exported by libkernel on the FreeBSD-based Orbis ABI. */
+extern int *__error(void);
+
 int *__errno_location(void)
 {
     return __error();
