@@ -27,6 +27,7 @@ static int g_pad_module = -1;
 static int g_user_module = -1;
 static int g_frame_hook_installed = 0;
 static volatile int g_first_frame_logged = 0;
+static volatile uint32_t g_flip_log_count = 0;
 
 /*
  * Diagnostic-only GNM submit hook.
@@ -50,6 +51,16 @@ static int32_t sceGnmSubmitAndFlipCommandBuffers_hook(uint32_t count,
 {
     if (!__atomic_exchange_n(&g_first_frame_logged, 1, __ATOMIC_ACQ_REL)) {
         final_printf("[ARAB CARS SPAWNER] GNM frame-submit hook reached.\n");
+    }
+
+    /*
+     * E2 probe: capture the presentation identifiers passed to the official
+     * GNM submit entry point. This is observational only; no command data is changed.
+     */
+    uint32_t flip_log_index = __atomic_fetch_add(&g_flip_log_count, 1, __ATOMIC_RELAXED);
+    if (flip_log_index < 8) {
+        final_printf("[ARAB CARS SPAWNER] E2 flip[%u] videoOut=%u buffer=%u mode=%u dcb_count=%u\\n",
+            flip_log_index, videoOutHandle, displayBufferIndex, flipMode, count);
     }
 
     /* Single consumer for the input-to-frame SPSC queue. State only; no drawing. */
@@ -196,6 +207,7 @@ int32_t attr_public plugin_load(int32_t argc, const char *argv[])
     }
 
     __atomic_store_n(&g_first_frame_logged, 0, __ATOMIC_RELEASE);
+    __atomic_store_n(&g_flip_log_count, 0, __ATOMIC_RELEASE);
     HOOK32(sceGnmSubmitAndFlipCommandBuffers);
     g_frame_hook_installed = 1;
     NotifyStatic(TEX_ICON_SYSTEM,
