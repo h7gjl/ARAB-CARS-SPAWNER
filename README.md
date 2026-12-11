@@ -70,3 +70,5 @@ make device-prx
 
 ## تنبيه
 لا تفعّل الإضافة على جهازك على أنها مود منيو نهائي. نجاح البناء لا يثبت التوافق أو التشغيل على PS4. لا تستخدمها في GTA Online.
+
+- [Expulsion V7.0 reference audit for CUSA00419](EXPULSION_V7_REFERENCE_AUDIT_AR.md)
