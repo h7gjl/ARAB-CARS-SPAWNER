@@ -193,6 +193,10 @@ int32_t attr_public plugin_load(int32_t argc, const char *argv[])
     if (result != 0) {
         NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: failed to start controller monitor");
         final_printf("[ARAB CARS SPAWNER] scePthreadCreate failed: %d\n", result);
+        if (g_frame_hook_installed) {
+            UNHOOK(sceGnmSubmitAndFlipCommandBuffers);
+            g_frame_hook_installed = 0;
+        }
         return 0;
     }
 
