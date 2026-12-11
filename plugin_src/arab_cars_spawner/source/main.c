@@ -5,6 +5,7 @@
 #include "menu_runtime_bridge.h"
 #include <GoldHEN.h>
 #include <orbis/Pad.h>
+#include <orbis/VideoOut.h>
 
 attr_public const char *g_pluginName = "arab_cars_spawner";
 attr_public const char *g_pluginDesc = "Arabic vehicle menu input bootstrap for GTA V Story Mode";
@@ -26,8 +27,10 @@ static int g_pad_handle = -1;
 static int g_pad_module = -1;
 static int g_user_module = -1;
 static int g_frame_hook_installed = 0;
+static int g_video_out_hook_installed = 0;
 static volatile int g_first_frame_logged = 0;
 static volatile uint32_t g_flip_log_count = 0;
+static volatile uint32_t g_video_register_log_count = 0;
 
 /*
  * Diagnostic-only GNM submit hook.
@@ -42,6 +45,41 @@ int32_t sceGnmSubmitAndFlipCommandBuffers(uint32_t count,
     uint32_t flipMode, int64_t flipArg);
 
 HOOK_INIT(sceGnmSubmitAndFlipCommandBuffers);
+
+/* E3 probe: observe VideoOut buffer registration metadata without writing to it. */
+int32_t sceVideoOutRegisterBuffers(int32_t handle, int32_t startIndex,
+    void * const *addresses, int32_t bufferNum,
+    const OrbisVideoOutBufferAttribute *attribute);
+HOOK_INIT(sceVideoOutRegisterBuffers);
+
+static int32_t sceVideoOutRegisterBuffers_hook(int32_t handle, int32_t startIndex,
+    void * const *addresses, int32_t bufferNum,
+    const OrbisVideoOutBufferAttribute *attribute)
+{
+    uint32_t log_index = __atomic_fetch_add(&g_video_register_log_count, 1, __ATOMIC_RELAXED);
+    if (log_index < 8) {
+        if (attribute != NULL) {
+            final_printf("[ARAB CARS SPAWNER] E3 register[%u] handle=%d start=%d count=%d fmt=0x%x tiling=%u aspect=%u width=%u height=%u pitch=%u\n",
+                log_index, handle, startIndex, bufferNum, (uint32_t)attribute->format,
+                (uint32_t)attribute->tmode, (uint32_t)attribute->aspect,
+                attribute->width, attribute->height, attribute->pixelPitch);
+        } else {
+            final_printf("[ARAB CARS SPAWNER] E3 register[%u] handle=%d start=%d count=%d attribute=null\n",
+                log_index, handle, startIndex, bufferNum);
+        }
+        if (addresses != NULL) {
+            int32_t count = bufferNum < 4 ? bufferNum : 4;
+            for (int32_t i = 0; i < count; ++i)
+                final_printf("[ARAB CARS SPAWNER] E3 buffer[%d]=%p\n", i, addresses[i]);
+        }
+    }
+
+    return HOOK_CONTINUE(sceVideoOutRegisterBuffers,
+        int32_t(*)(int32_t, int32_t, void * const *, int32_t,
+                   const OrbisVideoOutBufferAttribute *),
+        handle, startIndex, addresses, bufferNum, attribute);
+}
+
 
 static int32_t sceGnmSubmitAndFlipCommandBuffers_hook(uint32_t count,
     void *dcbGpuAddrs[], uint32_t *dcbSizesInBytes,
@@ -208,6 +246,7 @@ int32_t attr_public plugin_load(int32_t argc, const char *argv[])
 
     __atomic_store_n(&g_first_frame_logged, 0, __ATOMIC_RELEASE);
     __atomic_store_n(&g_flip_log_count, 0, __ATOMIC_RELEASE);
+    __atomic_store_n(&g_video_register_log_count, 0, __ATOMIC_RELEASE);
     HOOK32(sceGnmSubmitAndFlipCommandBuffers);
     g_frame_hook_installed = 1;
     NotifyStatic(TEX_ICON_SYSTEM,
@@ -221,6 +260,10 @@ int32_t attr_public plugin_load(int32_t argc, const char *argv[])
         if (g_frame_hook_installed) {
             UNHOOK(sceGnmSubmitAndFlipCommandBuffers);
             g_frame_hook_installed = 0;
+        }
+        if (g_video_out_hook_installed) {
+            UNHOOK(sceVideoOutRegisterBuffers);
+            g_video_out_hook_installed = 0;
         }
         arab_cars_menu_shutdown();
         return 0;
@@ -241,6 +284,10 @@ int32_t attr_public plugin_unload(int32_t argc, const char *argv[])
     if (g_frame_hook_installed) {
         UNHOOK(sceGnmSubmitAndFlipCommandBuffers);
         g_frame_hook_installed = 0;
+    }
+    if (g_video_out_hook_installed) {
+        UNHOOK(sceVideoOutRegisterBuffers);
+        g_video_out_hook_installed = 0;
     }
     if (g_thread_started) {
         scePthreadJoin(g_input_thread, NULL);
