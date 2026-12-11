@@ -4,15 +4,21 @@
 
 ## الموجود
 - PRX تأسيسي يراقب Triangle + Square ويتأكد من اتصال اليد ثم يعرض إشعار نظام.
-- آخر بناء ناجح: 4,046 بايت.
-- اختبارات النواة المحمولة ناجحة.
+- آخر بناء PRX ناجح في CI: 4,046 بايت.
+- نواة C++ تتضمن تنقل القائمة والبحث عن المركبات وتصنيفها.
+- اختبارات النواة وEBOOT parser ناجحة.
 - تصميم موثق لسلوك مثبت يحافظ على نسخة احتياطية من `plugins.ini`.
 
-سجل البناء:
-https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48698102055
+## سجلات البناء الأخيرة
+- PRX:
+  https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48699687804
+- Core validation:
+  https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48699681068
+- EBOOT tests:
+  https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48699681058
 
-أثر البناء:
-https://api.github.com/repos/h7gjl/ARAB-CARS-SPAWNER/actions/artifacts/16479653259/zip
+أثر PRX التمهيدي:
+https://api.github.com/repos/h7gjl/ARAB-CARS-SPAWNER/actions/artifacts/16480513547/zip
 
 ## ما لا يزال غير موجود
 - Overlay وقائمة داخل GTA.
