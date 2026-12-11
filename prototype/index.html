@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>ARAB CARS SPAWNER</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">ACS<span>01</span></div>
+      <div class="brand-copy">
+        <p class="eyebrow">ULTIMATE EDITION / VEHICLE INDEX</p>
+        <h1>ARAB CARS <b>SPAWNER</b></h1>
+      </div>
+      <div class="status"><i></i> CATALOG MODE</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">LOCAL UI PROTOTYPE</p>
+        <h2>مرآبك العربي<br><em>بواجهة سايبر</em></h2>
+        <p class="sub">كتالوج تجريبي للمركبات — استعراض وتصنيف ومفضلة</p>
+      </div>
+      <div class="hero-code">CUSA00419<br><strong>v1.57 TARGET</strong></div>
+    </section>
+
+    <section class="toolbar">
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن مركبة..."></label>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="all">الكل</button>
+        <button class="filter" data-category="SUV">دفع رباعي</button>
+        <button class="filter" data-category="Pickup">بيك أب</button>
+        <button class="filter" data-category="favorites">المفضلة ♡</button>
+      </div>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">VEHICLE DATABASE</p><h3>قائمة المركبات <span id="count">04</span></h3></div>
+      <div class="hint">اختر مركبة لعرض تفاصيلها</div>
+    </section>
+    <section id="vehicles" class="vehicle-grid" aria-live="polite"></section>
+
+    <footer>
+      <span>CREATED BY NOOR AL-DIN AHMAD AL-SALAYTA · 2026</span>
+      <span class="footer-note">واجهة تجريبية مستقلة — لا تتصل باللعبة</span>
+    </footer>
+  </main>
+  <dialog id="details">
+    <button class="close" id="close" aria-label="إغلاق">×</button>
+    <p class="eyebrow">VEHICLE PROFILE</p>
+    <h2 id="detailName"></h2>
+    <div class="detail-meta" id="detailMeta"></div>
+    <p class="detail-note">هذه بطاقة كتالوج فقط. ملف موديل المركبة غير مرفق ولا يوجد استدعاء داخل GTA.</p>
+    <button class="primary" id="favoriteDetail">إضافة للمفضلة ♡</button>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
