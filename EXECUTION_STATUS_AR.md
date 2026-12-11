@@ -75,3 +75,25 @@ https://github.com/h7gjl/ARAB-CARS-SPAWNER/blob/ps4-source-audit-and-host-tests/
 
 التقرير:
 https://github.com/h7gjl/ARAB-CARS-SPAWNER/blob/ps4-source-audit-and-host-tests/EXPULSION_V7_VEHICLE_CONTENT_AUDIT_AR.md
+
+
+## نتائج البناء والتحقق — 11 ديسمبر 2026
+
+تم إصلاح أداة `tools/validate_vehicle_catalog.py` لتتوافق مع مخطط الكتالوج الفعلي، بما في ذلك حالة `required_custom_ps4_asset` وحقول متطلبات CUSA00419 وسياسة منع البدائل. أضيفت اختبارات تغطي هذه الحالات.
+
+نتائج GitHub Actions على commit `b2da68687388683721de46ed167b601bb087946f`:
+- Core validation: SUCCESS؛ فحص المخطط، بناء واختبارات النواة المحمولة، والتحقق من أن هدف PKG يرفض إخراجاً وهمياً.
+- EBOOT identity tool tests: SUCCESS.
+
+نتيجة بناء PRX على commit `830d210072311343ce3a0219ce29e5e8351bb1c5`:
+- GoldHEN PRX build: SUCCESS.
+- تم إنتاج artifact باسم `arab-cars-spawner-prx-bootstrap` بحجم 9,369 بايت.
+
+**تنبيه جوهري:** هذا PRX هو bootstrap تشخيصي فقط. الكود الحالي يراقب Triangle + Square ويعرض إشعارات، ويتحقق من عنوان اللعبة وإصدارها، ويثبت GNM diagnostic hook لا يرسم Overlay ولا ينشئ مركبات. نجاح تجميع PRX لا يحوله إلى مود منيو وظيفي.
+
+هدف `make pkg` ما زال محجوباً عمداً؛ لا يوجد مثبت PS4 مكتمل أو PARAM.SFO/GP4 صالح، كما لا توجد أصول PS4 للسيارات الأربع ولا backend Spawn. لم يتم إنتاج PKG ولم يتم اختبار أي ملف على جهاز المستخدم.
+
+روابط نتائج البناء:
+- Core validation: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48711414065
+- EBOOT tests: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48711414211
+- PRX build: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48711406497
