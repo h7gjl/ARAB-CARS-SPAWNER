@@ -9,7 +9,7 @@ endif
 
 TYPE         := $(BUILD_TYPE)
 FINAL        := $(DEBUG_FLAGS)
-BUILD_FOLDER := $(CURDIR)/../../build/device
+BUILD_DIR    := $(CURDIR)/../../build/device
 OUTPUT_PRX   := arab_cars_spawner
 TARGET       := $(BUILD_FOLDER)/$(OUTPUT_PRX)
 TARGET_ELF   := $(BUILD_FOLDER)/$(OUTPUT_PRX)
