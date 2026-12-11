@@ -78,3 +78,4 @@ make device-prx
 
 - [Exact requested vehicle asset policy](EXACT_VEHICLE_ASSET_POLICY_AR.md)
 - [NeoGen PS4 vehicle conversion audit](NEOGEN_PS4_VEHICLE_CONVERSION_AUDIT_AR.md)
+- [Firmware and game update compatibility gate](FIRMWARE_AND_GAME_UPDATE_COMPATIBILITY_GATE_AR.md)
