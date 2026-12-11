@@ -1,5 +1,6 @@
 #include "menu_model.h"
 #include "vehicle_catalog.h"
+#include "game_command_queue.h"
 
 #include <cassert>
 #include <iostream>
