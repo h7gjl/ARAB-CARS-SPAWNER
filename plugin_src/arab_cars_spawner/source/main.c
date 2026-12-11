@@ -1,6 +1,8 @@
 #include <stdint.h>
 #include <stdbool.h>
+#include <string.h>
 #include "plugin_common.h"
+#include <GoldHEN.h>
 #include <orbis/Pad.h>
 
 attr_public const char *g_pluginName = "arab_cars_spawner";
@@ -22,6 +24,39 @@ static OrbisPthread g_input_thread;
 static int g_pad_handle = -1;
 static int g_pad_module = -1;
 static int g_user_module = -1;
+static int g_frame_hook_installed = 0;
+static volatile int g_first_frame_logged = 0;
+
+/*
+ * Diagnostic-only GNM submit hook.
+ * This observes the frame submission path and immediately chains to the
+ * original function. It deliberately does not alter command buffers,
+ * render state, or game memory.
+ */
+int32_t sceGnmSubmitAndFlipCommandBuffers(uint32_t count,
+    void *dcbGpuAddrs[], uint32_t *dcbSizesInBytes,
+    void *ccbGpuAddrs[], uint32_t *ccbSizesInBytes,
+    uint32_t videoOutHandle, uint32_t displayBufferIndex,
+    uint32_t flipMode, int64_t flipArg);
+
+HOOK_INIT(sceGnmSubmitAndFlipCommandBuffers);
+
+static int32_t sceGnmSubmitAndFlipCommandBuffers_hook(uint32_t count,
+    void *dcbGpuAddrs[], uint32_t *dcbSizesInBytes,
+    void *ccbGpuAddrs[], uint32_t *ccbSizesInBytes,
+    uint32_t videoOutHandle, uint32_t displayBufferIndex,
+    uint32_t flipMode, int64_t flipArg)
+{
+    if (!__atomic_exchange_n(&g_first_frame_logged, 1, __ATOMIC_ACQ_REL)) {
+        final_printf("[ARAB CARS SPAWNER] GNM frame-submit hook reached. Diagnostic only; no overlay rendering.\\n");
+    }
+
+    return HOOK_CONTINUE(sceGnmSubmitAndFlipCommandBuffers,
+        int32_t(*)(uint32_t, void **, uint32_t *, void **, uint32_t *,
+                   uint32_t, uint32_t, uint32_t, int64_t),
+        count, dcbGpuAddrs, dcbSizesInBytes, ccbGpuAddrs, ccbSizesInBytes,
+        videoOutHandle, displayBufferIndex, flipMode, flipArg);
+}
 
 static int resolve_symbol(int module, const char *name, void **out)
 {
@@ -149,6 +184,10 @@ int32_t attr_public plugin_unload(int32_t argc, const char *argv[])
     (void)argv;
 
     __atomic_store_n(&g_stop_requested, 1, __ATOMIC_RELEASE);
+    if (g_frame_hook_installed) {
+        UNHOOK(sceGnmSubmitAndFlipCommandBuffers);
+        g_frame_hook_installed = 0;
+    }
     if (g_thread_started) {
         scePthreadJoin(g_input_thread, NULL);
         g_thread_started = 0;
