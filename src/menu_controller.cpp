@@ -2,7 +2,7 @@
 
 namespace arab_cars {
 
-bool MenuController::process(const GameCommand& command) noexcept {
+bool MenuController::process(const GameCommand& command) {
     switch (command.type) {
     case GameCommandType::ToggleMenu:
         open_ = !open_;
