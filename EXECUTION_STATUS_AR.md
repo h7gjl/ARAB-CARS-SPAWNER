@@ -112,3 +112,28 @@ https://github.com/h7gjl/ARAB-CARS-SPAWNER/blob/ps4-source-audit-and-host-tests/
 - اختبارات أدوات EBOOT على commit متحكم القائمة اكتملت بنجاح.
 
 **حدود ما أُنجز:** هذه طبقات منطقية قابلة للاختبار على الكمبيوتر. لا توجد حتى الآن طبقة رسم GNM/PS4 متصلة بها، ولا Backend Spawn، ولا موديلات PS4 للسيارات. لذلك لم يتغير وضع PKG النهائي: ما زال محجوباً ولا يوجد ملف تثبيت نهائي.
+
+
+## تنفيذ طبقة إدخال القائمة — 11 ديسمبر 2026
+
+تمت إضافة طبقة إدخال محمولة وربطها بطابور الأوامر الموجود دون تغيير PRX:
+
+- `include/arabcars/input/menu_command.h`: تعريف أوامر القائمة الدلالية.
+- `include/arabcars/input/menu_sink.h`: واجهة استقبال أحداث التحكم.
+- `include/arabcars/input/menu_input_mapper.h`: تحويل أقنعة أزرار اليد إلى فتح/إغلاق/تنقل/اختيار/رجوع، مع منع تكرار الضغط وإعادة التنقل عند استمرار الضغط.
+- `include/menu_input_command_sink.h` و`src/menu_input_command_sink.cpp`: محوّل يرسل الأحداث إلى `GameCommandQueue<64>` الموجود.
+- `tests/menu_input_mapper_tests.cpp`: اختبارات للتركيبة Triangle + Square، ومدة الضغط، والتنقل والتكرار، والاختيار والرجوع، وتكامل الطابور مع `MenuController`.
+- تم تسجيل المكتبة والاختبار في `CMakeLists.txt`.
+
+**نتيجة التحقق على GitHub Actions — commit `3cab6f804653dcdbef625a0244cd31e7c6923480`:**
+- Core validation: SUCCESS.
+- اختبارات CTest: 5/5 ناجحة، بما فيها `arab_cars_menu_input_mapper_tests`.
+- EBOOT identity tool tests: SUCCESS.
+- GoldHEN PRX build: SUCCESS؛ البناء الحالي لم يربط طبقة C++ الجديدة بالـ PRX، بل تحقق من بقاء PRX التشخيصي الحالي قابلاً للبناء.
+
+روابط التحقق:
+- Core validation: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48791226022
+- PRX build: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48791226101
+- EBOOT tests: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48791225941
+
+**حدود هذه المرحلة:** طبقة التحكم والطابور مترابطة ومختبرة على المضيف فقط. لم يتم ربطها بخيط PRX أو Hook إدخال اللعبة، وقناع الأزرار المعاد من mapper غير مطبق على مدخلات GTA. لا يوجد Overlay أو Spawn أو اختبار جهاز جديد، ولا يزال PKG النهائي محجوباً.
