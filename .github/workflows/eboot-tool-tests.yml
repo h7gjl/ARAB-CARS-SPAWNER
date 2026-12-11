@@ -1,0 +1,20 @@
+name: EBOOT identity tool tests
+
+on:
+  push:
+    branches: [ps4-source-audit-and-host-tests]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  eboot-tool-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python files
+        run: python -m py_compile tools/inspect_eboot.py tests/test_inspect_eboot.py
+      - name: Run EBOOT parser tests
+        run: python -m unittest discover -s tests -p "test_inspect_eboot.py" -v
