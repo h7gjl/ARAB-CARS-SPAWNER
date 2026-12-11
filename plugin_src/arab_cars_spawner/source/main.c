@@ -247,6 +247,8 @@ int32_t attr_public plugin_load(int32_t argc, const char *argv[])
     __atomic_store_n(&g_first_frame_logged, 0, __ATOMIC_RELEASE);
     __atomic_store_n(&g_flip_log_count, 0, __ATOMIC_RELEASE);
     __atomic_store_n(&g_video_register_log_count, 0, __ATOMIC_RELEASE);
+    HOOK32(sceVideoOutRegisterBuffers);
+    g_video_out_hook_installed = 1;
     HOOK32(sceGnmSubmitAndFlipCommandBuffers);
     g_frame_hook_installed = 1;
     NotifyStatic(TEX_ICON_SYSTEM,
