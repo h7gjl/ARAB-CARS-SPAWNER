@@ -3,18 +3,18 @@
 ## ما تم تنفيذه
 - نقاط دخول وخروج GoldHEN: `plugin_load` و`plugin_unload` مع `module_start` و`module_stop`.
 - PRX يحمّل خدمات المستخدم وواجهة Pad ديناميكياً.
-- خيط مراقبة يقرأ حالة يد التحكم ويرصد ضغط Triangle + Square معاً.
+- خيط مراقبة يقرأ حالة يد التحكم ويتحقق من اتصالها، ثم يرصد ضغط Triangle + Square معاً.
 - إشعار نظام عند اكتشاف الاختصار.
 - إيقاف ذري لخيط المراقبة وانتظار انتهائه عند إلغاء تحميل الإضافة.
 - نجاح بناء PRX عبر OpenOrbis v0.5.4 وGoldHEN Plugin SDK.
-- الناتج: `build/device/arab_cars_spawner.prx`، الحجم 4,036 بايت.
-- نجاح اختبارات النواة المحمولة في GitHub Actions.
+- الناتج الأخير: `build/device/arab_cars_spawner.prx`، الحجم 4,046 بايت.
+- نجاح اختبارات النواة المحمولة.
 
 سجل بناء PRX:
-https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48697460653
+https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48698102055
 
 أثر البناء:
-https://api.github.com/repos/h7gjl/ARAB-CARS-SPAWNER/actions/artifacts/16478623638/zip
+https://api.github.com/repos/h7gjl/ARAB-CARS-SPAWNER/actions/artifacts/16479653259/zip
 
 ## حدود التنفيذ الحالي
 - اكتشاف الأزرار يرسل إشعار نظام فقط؛ لا يفتح Overlay.
