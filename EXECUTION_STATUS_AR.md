@@ -161,3 +161,25 @@ https://github.com/h7gjl/ARAB-CARS-SPAWNER/blob/ps4-source-audit-and-host-tests/
 - Core validation: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48792825245
 
 **حدود ما تم إثباته:** البناء الآلي لا يثبت تحميل PRX على جهاز PS4. كما أن أزرار اليد تقرأ من خيط polling وتصل إلى حالة القائمة عبر الطابور، لكن قناع الاستهلاك لا يُطبّق على مدخلات GTA لعدم وجود Hook إدخال موثق. الـ GNM hook يستهلك الأوامر ويحدث نموذج القائمة فقط؛ لا يرسم أي بكسلات ولا يعرض Overlay. لا يوجد Spawn أو أصول سيارات أو PKG نهائي، ولم يتم اختبار هذا البناء على جهاز المستخدم.
+
+
+## فحوص عرض الإطار ومخازن الصورة E2/E3 — 11 ديسمبر 2026
+
+أضيفت أدوات رصد للمرحلة التالية دون تعديل أي بيانات رسومية:
+
+- **E2:** يسجل أول ثماني استدعاءات من `sceGnmSubmitAndFlipCommandBuffers`، بما فيها `videoOutHandle` و`displayBufferIndex` و`flipMode` وعدد قوائم DCB.
+- **E3:** تمت إضافة Hook على `sceVideoOutRegisterBuffers` باستخدام التوقيع وبنية `OrbisVideoOutBufferAttribute` من OpenOrbis VideoOut SDK. يسجل أول ثماني عمليات تسجيل، وعناوين أول أربعة buffers، وصيغة البكسل ونمط tiling والأبعاد وpitch. لا يكتب إلى الذاكرة ولا يغير خصائص المخازن.
+- أضيف ربط `libSceVideoOut` إلى بناء PRX، مع إزالة الـ Hooks عند تفريغ الإضافة أو فشل إنشاء خيط الإدخال.
+
+نتائج GitHub Actions على commit `ac5ef7fb34a6f17ae8034ea4efc0c9a53c96009f`:
+- GoldHEN PRX build: SUCCESS؛ تم تجميع الـ PRX ورفع أثر البناء.
+- Core validation: SUCCESS؛ جميع الاختبارات المحمولة 6/6 ناجحة.
+- EBOOT identity tool tests: SUCCESS.
+
+روابط التحقق:
+- PRX build: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48793471260
+- Core validation: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48793470966
+
+**ما تثبته هذه المرحلة:** الكود يبني، ويمكنه رصد بيانات تسجيل buffers واستدعاءات flip إذا وصل الـ Hook إلى هذه العمليات عند تشغيله.
+
+**ما لا تثبته:** لم نختبر الـ PRX على PS4 بعد. قد تكون بعض مخازن اللعبة قد سُجلت قبل تحميل الإضافة، وبالتالي لا يظهر تسجيلها في E3. كما أن معرفة العناوين والـ tiling لا تعني أن الكتابة عليها آمنة. لا يوجد حتى الآن مستطيل مرسوم أو Overlay فعلي أو Spawn أو PKG نهائي.
