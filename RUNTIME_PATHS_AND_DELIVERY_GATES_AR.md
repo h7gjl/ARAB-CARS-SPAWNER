@@ -48,3 +48,13 @@
 - قائمة ملفات GTA V 1.57: https://whatwhatboy.com/console/mods/ps4/gta5/
 - Crystalis listing: https://ikaam.fr/ModMenu
 - RaringM pack guide: https://github.com/RaringM/ps5-gtav-menu/blob/main/docs/pack-author-guide.md
+
+
+## تدقيق محتوى Expulsion V7 الإضافي
+
+فحصنا سكربت `LushModzFunV1Menu.lua` نفسه. قائمة Vehicle Arcade لا تستدعي سيارة جديدة؛ وظائفها الخمس تتعامل مع المركبة الحالية (قفزة، دفع، تغيير طلاء، إصلاح/تنظيف، قلب المركبة). أما Animal Rides فتخص ستة حيوانات. لذلك لا يمكن اعتبار هذا السكربت مولّد سيارات.
+
+يوجد إعلان فيديو من ناشر Expulsion عن 104 مركبات معدلة، لكن لا توجد قائمة أسماء موثقة ضمن ملفات الحزمة التي أمكن فحصها، ولا دليل أن السيارات الأربع المطلوبة ضمنها. سجلنا هذا في تقرير مستقل ولم نعتمد الإعلان كحقيقة تنفيذية.
+
+التقرير:
+https://github.com/h7gjl/ARAB-CARS-SPAWNER/blob/ps4-source-audit-and-host-tests/EXPULSION_V7_VEHICLE_CONTENT_AUDIT_AR.md
