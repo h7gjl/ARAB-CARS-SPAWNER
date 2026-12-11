@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the vehicle catalog without claiming that model assets exist."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -50,6 +51,8 @@ def validate_catalog(data):
                 errors.append(f"{prefix}.{key} must be a non-empty string")
         vehicle_id = vehicle.get("id")
         if isinstance(vehicle_id, str):
+            if not re.fullmatch(r"[a-z0-9_]+", vehicle_id):
+                errors.append(f"{prefix}.id must use lowercase letters, digits, and underscores only")
             if vehicle_id in seen_ids:
                 errors.append(f"duplicate vehicle id: {vehicle_id}")
             seen_ids.add(vehicle_id)
