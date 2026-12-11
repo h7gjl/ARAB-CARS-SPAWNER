@@ -2,7 +2,7 @@ name: Core validation
 
 on:
   push:
-    branches: [main]
+    branches: [main, ps4-source-audit-and-host-tests]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -14,9 +14,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Configure
-        run: cmake -S . -B build -DARAB_CARS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
-      - name: Build
-        run: cmake --build build --parallel 2
-      - name: Test
-        run: ctest --test-dir build --output-on-failure
+      - name: Validate build script and prototype syntax
+        run: bash -n build_pkg.sh && node --check prototype/app.js
+      - name: Validate vehicle catalog schema and asset claims
+        run: python3 -m unittest discover -s tools -p 'test_*.py' -v && python3 tools/validate_vehicle_catalog.py
+      - name: Build and test through Makefile
+        run: make host-test
+      - name: Verify PKG target refuses placeholder output
+        shell: bash
+        run: |
+          set +e
+          make pkg
+          status=$?
+          set -e
+          if [ "$status" -ne 2 ]; then
+            echo "Expected pkg target to stop with status 2; got $status"
+            exit 1
+          fi

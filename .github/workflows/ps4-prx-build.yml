@@ -1,0 +1,69 @@
+name: GoldHEN PRX build
+
+on:
+  push:
+    branches: [ps4-source-audit-and-host-tests]
+    paths:
+      - "plugin_src/**"
+      - "include/**"
+      - "src/**"
+      - "common/**"
+      - "CMakeLists.txt"
+      - "Makefile"
+      - ".github/workflows/ps4-prx-build.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "plugin_src/**"
+      - "common/**"
+      - "Makefile"
+      - ".github/workflows/ps4-prx-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build-prx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install LLVM build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm make git curl
+
+      - name: Download OpenOrbis toolchain release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/oo-toolchain"
+          curl -L --fail --retry 3 \
+            "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz" \
+            -o "$RUNNER_TEMP/oo-toolchain.tar.gz"
+          tar -xzf "$RUNNER_TEMP/oo-toolchain.tar.gz" -C "$RUNNER_TEMP/oo-toolchain"
+          if [ -f "$RUNNER_TEMP/oo-toolchain/link.x" ]; then
+            OO_ROOT="$RUNNER_TEMP/oo-toolchain"
+          else
+            LINK_FILE="$(find "$RUNNER_TEMP/oo-toolchain" -name link.x -type f -print -quit)"
+            test -n "$LINK_FILE"
+            OO_ROOT="$(dirname "$LINK_FILE")"
+          fi
+          test -f "$OO_ROOT/link.x"
+          test -x "$OO_ROOT/bin/linux/create-fself"
+          echo "OO_PS4_TOOLCHAIN=$OO_ROOT" >> "$GITHUB_ENV"
+
+      - name: Clone and build GoldHEN Plugin SDK
+        run: |
+          git clone --depth 1 https://github.com/GoldHEN/GoldHEN_Plugins_SDK.git "$RUNNER_TEMP/GoldHEN_Plugins_SDK"
+          echo "GOLDHEN_SDK=$RUNNER_TEMP/GoldHEN_Plugins_SDK" >> "$GITHUB_ENV"
+          make -C "$RUNNER_TEMP/GoldHEN_Plugins_SDK" OO_PS4_TOOLCHAIN="$OO_PS4_TOOLCHAIN" PRINTF=1
+
+      - name: Build GoldHEN PRX
+        run: make device-prx
+
+      - name: Upload PRX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: arab-cars-spawner-prx-bootstrap
+          path: build/device/arab_cars_spawner.prx
+          if-no-files-found: error

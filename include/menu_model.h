@@ -14,6 +14,8 @@ public:
     const std::vector<MenuItem>& items() const;
     void set_selected_index(unsigned int index);
     unsigned int selected_index() const;
+    bool move_selection(int direction);
+    const MenuItem* selected_item() const;
 private:
     std::vector<MenuItem> items_;
     unsigned int selected_index_ = 0;

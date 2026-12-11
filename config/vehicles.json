@@ -9,7 +9,13 @@
       "manufacturer": "Toyota",
       "category": "SUV",
       "model_asset": null,
-      "asset_status": "not_included"
+      "asset_status": "required_custom_ps4_asset",
+      "requirements": {
+        "exact_real_vehicle": true,
+        "ps4_gta_v_157": true,
+        "target_title": "CUSA00419",
+        "redistribute_only_if_license_allows": true
+      }
     },
     {
       "id": "nissan_patrol",
@@ -17,7 +23,13 @@
       "manufacturer": "Nissan",
       "category": "SUV",
       "model_asset": null,
-      "asset_status": "not_included"
+      "asset_status": "required_custom_ps4_asset",
+      "requirements": {
+        "exact_real_vehicle": true,
+        "ps4_gta_v_157": true,
+        "target_title": "CUSA00419",
+        "redistribute_only_if_license_allows": true
+      }
     },
     {
       "id": "toyota_hilux",
@@ -25,7 +37,13 @@
       "manufacturer": "Toyota",
       "category": "Pickup",
       "model_asset": null,
-      "asset_status": "not_included"
+      "asset_status": "required_custom_ps4_asset",
+      "requirements": {
+        "exact_real_vehicle": true,
+        "ps4_gta_v_157": true,
+        "target_title": "CUSA00419",
+        "redistribute_only_if_license_allows": true
+      }
     },
     {
       "id": "mercedes_g63",
@@ -33,7 +51,18 @@
       "manufacturer": "Mercedes-Benz",
       "category": "SUV",
       "model_asset": null,
-      "asset_status": "not_included"
+      "asset_status": "required_custom_ps4_asset",
+      "requirements": {
+        "exact_real_vehicle": true,
+        "ps4_gta_v_157": true,
+        "target_title": "CUSA00419",
+        "redistribute_only_if_license_allows": true
+      }
     }
-  ]
+  ],
+  "policy": {
+    "no_stock_vehicle_substitutes": true,
+    "no_approximate_replacements": true,
+    "incomplete_assets_must_remain_unavailable": true
+  }
 }
