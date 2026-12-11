@@ -97,7 +97,7 @@ static int32_t sceGnmSubmitAndFlipCommandBuffers_hook(uint32_t count,
      */
     uint32_t flip_log_index = __atomic_fetch_add(&g_flip_log_count, 1, __ATOMIC_RELAXED);
     if (flip_log_index < 8) {
-        final_printf("[ARAB CARS SPAWNER] E2 flip[%u] videoOut=%u buffer=%u mode=%u dcb_count=%u\\n",
+        final_printf("[ARAB CARS SPAWNER] E2 flip[%u] videoOut=%u buffer=%u mode=%u dcb_count=%u\n",
             flip_log_index, videoOutHandle, displayBufferIndex, flipMode, count);
     }
 
@@ -214,24 +214,24 @@ int32_t attr_public plugin_load(int32_t argc, const char *argv[])
     __atomic_store_n(&g_stop_requested, 0, __ATOMIC_RELEASE);
     g_thread_started = 0;
 
-    final_printf("[ARAB CARS SPAWNER] GoldHEN plugin_load reached.\\n");
+    final_printf("[ARAB CARS SPAWNER] GoldHEN plugin_load reached.\n");
 
     struct proc_info proc;
     memset(&proc, 0, sizeof(proc));
     if (sys_sdk_proc_info(&proc) != 0) {
         NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: cannot verify running title; plugin left inactive");
-        final_printf("[ARAB CARS SPAWNER] process metadata unavailable; refusing to hook.\\n");
+        final_printf("[ARAB CARS SPAWNER] process metadata unavailable; refusing to hook.\n");
         return 0;
     }
 
-    final_printf("[ARAB CARS SPAWNER] Process title=%s version=%s name=%s\\n",
+    final_printf("[ARAB CARS SPAWNER] Process title=%s version=%s name=%s\n",
         proc.titleid, proc.version, proc.name);
 
     if (strcmp(proc.titleid, "CUSA00419") != 0 ||
         strcmp(proc.version, "01.57") != 0) {
         NotifyStatic(TEX_ICON_SYSTEM,
             "ARAB CARS: target mismatch. Requires GTA V CUSA00419 01.57.");
-        final_printf("[ARAB CARS SPAWNER] target mismatch; hook not installed.\\n");
+        final_printf("[ARAB CARS SPAWNER] target mismatch; hook not installed.\n");
         return 0;
     }
 
