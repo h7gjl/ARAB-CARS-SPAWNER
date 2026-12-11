@@ -52,6 +52,23 @@ README المنشور لمشروع VOID يصف بالفعل مستدعياً غ�
 - Velora / VOID archive listing: https://whatwhatboy.com/console/mods/ps4/menus.html
 - Arabic archive listing: https://whatwhatboy.com/ar/console/mods/ps4/menus.html
 
+
+## تدقيق إضافي لهوية Velora وحزمة VOID
+
+مراجعة صفحة الأرشيف المحدّثة تضيف نقطتين:
+- حزمة VOID المنشورة تحتوي ملف Lua واحداً باسم `VOID(1).lua)، وتقول الصفحة إن ملف `Velora.sprx` المرفق يطابق تنزيل Velora 1.5 المستقل.
+- تنزيل Velora 1.5 المستقل منشور بحجم يقارب 1.6 MiB وبصمة SHA-256:
+  `e6e79ad27a87f2b7ea9d519167e5d9c48d096bdf1a17b2abf1de70c057bd2653`.
+
+لكن README الخاص بـ VOID يطلب تحديداً `beta Velora(4).sprx`. لذلك لا نساوي بين عبارة "Velora 1.5" وبين "beta Velora(4)" دون مطابقة البصمة والهوية. البصمة أعلاه تخص تنزيل Velora 1.5 المستقل كما تعرضه صفحة الأرشيف، وليست إثباتاً أنها ملف beta(4) الذي اختبره مطور VOID.
+
+صفحة التثبيت تشير إلى فيديو بعنوان يذكر 13.52 أو أقل، لكن لا يوجد نص تفريغ للفيديو ولا مصفوفة موثقة تربط ذلك بإصدار GoldHEN المستخدم على جهاز المستخدم. هذا لا يكفي لإعلان توافق Firmware 12.52 مع بيئة الجهاز الفعلية.
+
+مصادر التحديث:
+- https://whatwhatboy.com/console/mods/ps4/gta5/
+- https://whatwhatboy.com/console/mods/ps4/gta5/install.html
+- https://whatwhatboy.com/console/ps4/downloads.html?file=matrix-ps4-mwr-113
+
 ## الحالة
 
 لا يوجد PKG نهائي. لم يتم تثبيت أو تشغيل أي ملف على جهاز المستخدم. هذا التقرير يحدّث فهم مسار الاستدعاء فقط ولا يدعي نجاحاً على الجهاز.
