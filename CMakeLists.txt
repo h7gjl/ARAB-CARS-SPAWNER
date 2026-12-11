@@ -7,6 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(arab_cars_core
     src/menu_model.cpp
+    src/menu_controller.cpp
     src/vehicle_catalog.cpp
 )
 target_include_directories(arab_cars_core PUBLIC include)
@@ -19,6 +20,10 @@ if(ARAB_CARS_BUILD_TESTS)
     add_executable(arab_cars_core_tests tests/core_tests.cpp)
     target_link_libraries(arab_cars_core_tests PRIVATE arab_cars_core Threads::Threads)
     add_test(NAME arab_cars_core_tests COMMAND arab_cars_core_tests)
+
+    add_executable(arab_cars_menu_controller_tests tests/menu_controller_tests.cpp)
+    target_link_libraries(arab_cars_menu_controller_tests PRIVATE arab_cars_core)
+    add_test(NAME arab_cars_menu_controller_tests COMMAND arab_cars_menu_controller_tests)
 
     add_executable(arab_cars_spawn_contract_tests tests/spawn_contract_tests.cpp)
     target_link_libraries(arab_cars_spawn_contract_tests PRIVATE arab_cars_core)
