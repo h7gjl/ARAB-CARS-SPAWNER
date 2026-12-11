@@ -15,7 +15,12 @@ option(ARAB_CARS_BUILD_TESTS "Build host-side core tests" ON)
 if(ARAB_CARS_BUILD_TESTS)
     find_package(Threads REQUIRED)
     enable_testing()
+
     add_executable(arab_cars_core_tests tests/core_tests.cpp)
     target_link_libraries(arab_cars_core_tests PRIVATE arab_cars_core Threads::Threads)
     add_test(NAME arab_cars_core_tests COMMAND arab_cars_core_tests)
+
+    add_executable(arab_cars_spawn_contract_tests tests/spawn_contract_tests.cpp)
+    target_link_libraries(arab_cars_spawn_contract_tests PRIVATE arab_cars_core)
+    add_test(NAME arab_cars_spawn_contract_tests COMMAND arab_cars_spawn_contract_tests)
 endif()
