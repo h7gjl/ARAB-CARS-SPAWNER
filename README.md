@@ -6,18 +6,18 @@
 
 ## الموجود فعلياً
 - كتالوج أسماء المركبات في `config/vehicles.json` (لا يتضمن ملفات موديلات).
-- إعداد الاختصار المطلوب في `config/controls.json` (تعريف فقط، ليس إدخالاً فعالاً).
-- نموذج C++ أولي للكتالوج والقائمة.
-- نقطة دخول وخروج PRX وفق قالب GoldHEN الرسمي في `plugin_src/arab_cars_spawner/source/main.c`.
-- Makefile لبناء PRX عند توفر OpenOrbis وGoldHEN Plugin SDK.
-- سير عمل GitHub لبناء PRX تجريبياً.
+- إعداد الاختصار المطلوب في `config/controls.json`.
+- نموذج C++ أولي للكتالوج والقائمة، وليس واجهة داخل اللعبة.
+- PRX يستخدم واجهات OpenOrbis الموثقة لتحميل خدمات المستخدم وقراءة حالة يد التحكم، ويراقب ضغط مثلث + مربع.
+- تنظيف خيط المراقبة عند إلغاء تحميل الإضافة.
+- سير عمل GitHub لبناء PRX والتحقق منه.
 
 ## الحالة الحالية
-الـ PRX الموجود في المصدر هو **نسخة تأسيسية لاختبار تحميل GoldHEN فقط**. عند تحميله يعرض إشعاراً يوضح أن Overlay واستدعاء المركبات غير منفذين. لم نثبت بعد أن ملف PRX بُني أو حُمّل على جهاز PS4.
+تنفيذ قراءة اليد هو **مرحلة اختبار إدخال فقط**. عند اكتشاف مثلث + مربع يعرض إشعار نظام. هذا لا يرسم Overlay ولا يفتح قائمة داخل اللعبة ولا يستدعي مركبات. بناء المصدر في GitHub Actions قيد التحقق؛ وحتى نجاح البناء لا يثبت عمله على جهاز PS4 فعلي.
 
-لا يوجد PKG نهائي. هدف `make pkg` يتوقف عمداً لأن تطبيق التثبيت وملف PARAM.SFO ومشروع GP4 لم تُنفذ.
+**لا يوجد PKG نهائي.** تطبيق التثبيت وملف PARAM.SFO ومشروع GP4 لم تُنفذ، كما أن واجهة اللعبة وعمليات Spawn وموديلات المركبات غير منفذة.
 
-راجع [DEVICE_STATUS_AR.md](DEVICE_STATUS_AR.md) و[INSTALL_STATUS_AR.md](INSTALL_STATUS_AR.md).
+راجع [INPUT_MONITOR_STATUS_AR.md](INPUT_MONITOR_STATUS_AR.md) و[DEVICE_STATUS_AR.md](DEVICE_STATUS_AR.md) و[INSTALL_STATUS_AR.md](INSTALL_STATUS_AR.md).
 
 ## البناء
 اختبارات الكمبيوتر:
@@ -25,7 +25,7 @@
 make host-test
 ```
 
-بناء PRX (بعد تثبيت المتطلبات):
+بناء PRX:
 ```sh
 export OO_PS4_TOOLCHAIN=/path/to/OpenOrbis-PS4-Toolchain
 export GOLDHEN_SDK=/path/to/GoldHEN_Plugins_SDK
@@ -38,6 +38,7 @@ make device-prx
 - PS4 Pro / GoldHEN
 - واجهة مستقبلية: Cyber أسود وأزرق، Compact، عربية
 - الاختصار المطلوب: مثلث + مربع
+- Story Mode فقط
 
 ## تنبيه
-هذا المشروع لا يوفر حالياً Spawn أو Overlay أو قراءة أزرار داخل اللعبة. لا تفعّل سطر الإضافة في plugins.ini قبل الحصول على PRX مبني والتحقق منه. لا تستخدمه في GTA Online.
+لا تفعّل الإضافة على جهازك قبل اكتمال التحقق من البناء ومراجعة التوافق على PS4. لا تستخدمها في GTA Online.
