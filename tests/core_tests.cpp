@@ -63,6 +63,22 @@ int main() {
     assert(catalog.by_category("Pickup").size() == 1);
     assert(catalog.by_category("Unknown").empty());
 
+    GameCommandQueue<4> queue;
+    GameCommand command{};
+    assert(queue.empty());
+    assert(!queue.try_pop(command));
+    assert(queue.try_push({GameCommandType::ToggleMenu, 0}));
+    assert(queue.try_push({GameCommandType::NavigateDown, 1}));
+    assert(queue.try_push({GameCommandType::Confirm, 0}));
+    assert(!queue.try_push({GameCommandType::Back, 0}));
+    assert(queue.try_pop(command) && command.type == GameCommandType::ToggleMenu);
+    assert(queue.try_pop(command) && command.type == GameCommandType::NavigateDown && command.value == 1);
+    assert(queue.try_push({GameCommandType::Back, 7}));
+    assert(queue.try_pop(command) && command.type == GameCommandType::Confirm);
+    assert(queue.try_pop(command) && command.type == GameCommandType::Back && command.value == 7);
+    assert(queue.empty());
+    assert(!queue.try_pop(command));
+
     std::cout << "Core tests passed.\n";
     return 0;
 }
