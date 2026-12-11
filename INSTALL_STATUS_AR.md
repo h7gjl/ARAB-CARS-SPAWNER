@@ -3,13 +3,16 @@
 <badge>غير جاهز للتثبيت النهائي</badge>
 
 ## الموجود
-- PRX تأسيسي يراقب Triangle + Square ويعرض إشعار نظام.
-- آخر بناء ناجح: 4,036 بايت.
+- PRX تأسيسي يراقب Triangle + Square ويتأكد من اتصال اليد ثم يعرض إشعار نظام.
+- آخر بناء ناجح: 4,046 بايت.
 - اختبارات النواة المحمولة ناجحة.
 - تصميم موثق لسلوك مثبت يحافظ على نسخة احتياطية من `plugins.ini`.
 
 سجل البناء:
-https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48697460653
+https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48698102055
+
+أثر البناء:
+https://api.github.com/repos/h7gjl/ARAB-CARS-SPAWNER/actions/artifacts/16479653259/zip
 
 ## ما لا يزال غير موجود
 - Overlay وقائمة داخل GTA.
