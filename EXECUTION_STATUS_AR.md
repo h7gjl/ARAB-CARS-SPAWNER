@@ -7,21 +7,21 @@
 - فصل اختبارات الكمبيوتر عن بناء الجهاز.
 - سكربت بناء يمنع إخراج PKG وهمي.
 - PRX GoldHEN مع نقاط دخول وخروج صحيحة.
-- مراقبة Triangle + Square عبر واجهات Pad المحمّلة ديناميكياً.
+- مراقبة Triangle + Square عبر واجهات Pad المحمّلة ديناميكياً، مع تجاهل قراءة اليد غير المتصلة.
 - إيقاف منظم لخيط المراقبة.
 - تقارير عربية لحالة البناء والتثبيت وتدقيق التوافق.
 
 ## ما تم بناؤه والتحقق منه
 - اختبارات النواة المحمولة نجحت.
 - PRX بُني فعلياً عبر OpenOrbis v0.5.4 وGoldHEN Plugin SDK.
-- حجم آخر PRX: 4,036 بايت.
+- حجم آخر PRX: 4,046 بايت.
 - أثر البناء: `arab-cars-spawner-prx-bootstrap`.
 
 سجل البناء:
-https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48697460653
+https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48698102055
 
 أثر البناء:
-https://api.github.com/repos/h7gjl/ARAB-CARS-SPAWNER/actions/artifacts/16478623638/zip
+https://api.github.com/repos/h7gjl/ARAB-CARS-SPAWNER/actions/artifacts/16479653259/zip
 
 ## معنى النجاح وحدوده
 الـ PRX الحالي يقرأ حالة اليد ويرصد الاختصار ثم يعرض إشعاراً فقط. هذا يثبت نجاح البناء البرمجي، لا نجاح التشغيل على PS4. لا يوجد Overlay أو Spawn.
