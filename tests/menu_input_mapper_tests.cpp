@@ -1,3 +1,4 @@
+#include "arabcars/input/menu_command.h"
 #include "arabcars/input/menu_input_mapper.h"
 #include "menu_controller.h"
 #include "menu_input_command_sink.h"
