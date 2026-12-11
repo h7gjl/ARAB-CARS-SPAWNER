@@ -23,21 +23,29 @@ LIBS := -lSceLibcInternal -lSceGnmDriver -lGoldHEN_Hook -lkernel -lSceSysmodule
 EXTRAFLAGS := $(DEBUG_FLAGS) $(LOG_TYPE) -Wall
 
 CFILES := $(wildcard $(PROJDIR)/*.c)
-OBJS := $(patsubst $(PROJDIR)/%.c,$(INTDIR)/%.o,$(CFILES))
+CPPFILES := $(wildcard $(PROJDIR)/*.cpp)
+CORE_CPPFILES := ../../src/menu_model.cpp ../../src/menu_controller.cpp ../../src/menu_view_model.cpp ../../src/menu_input_command_sink.cpp ../../src/menu_runtime_bridge.cpp
+COBJS := $(patsubst $(PROJDIR)/%.c,$(INTDIR)/%.o,$(CFILES))
+CPPOBJS := $(patsubst $(PROJDIR)/%.cpp,$(INTDIR)/%.o,$(CPPFILES))
+CORE_OBJS := $(patsubst ../../src/%.cpp,$(INTDIR)/core_%.o,$(CORE_CPPFILES))
+OBJS := $(COBJS) $(CPPOBJS) $(CORE_OBJS)
 
 ifeq ($(shell uname -s),Linux)
 CC := clang
+CXX := clang++
 LD := ld.lld
 CDIR := linux
 else ifeq ($(shell uname -s),Darwin)
 CC := /usr/local/opt/llvm/bin/clang
+CXX := /usr/local/opt/llvm/bin/clang++
 LD := /usr/local/opt/llvm/bin/ld.lld
 CDIR := macos
 else
 $(error Unsupported build host: $(shell uname -s))
 endif
 
-CFLAGS := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -c $(EXTRAFLAGS) -isysroot $(TOOLCHAIN) -isystem $(TOOLCHAIN)/include -I$(GH_SDK)/include -I$(COMMON_DIR)
+CFLAGS := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -c $(EXTRAFLAGS) -isysroot $(TOOLCHAIN) -isystem $(TOOLCHAIN)/include -I$(GH_SDK)/include -I$(COMMON_DIR) -I../../include
+CXXFLAGS := $(CFLAGS) -std=c++17 -isystem $(TOOLCHAIN)/include/c++/v1
 LDFLAGS := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x -e _init --eh-frame-hdr -L$(TOOLCHAIN)/lib -L$(GH_SDK) $(LIBS)
 
 .PHONY: all clean build-info
@@ -63,6 +71,12 @@ $(INTDIR)/plugin_common.o: $(COMMON_DIR)/plugin_common.c $(COMMON_DIR)/plugin_co
 
 $(INTDIR)/%.o: $(PROJDIR)/%.c | $(INTDIR)
 	$(CC) $(CFLAGS) -I$(PROJDIR) -o $@ $<
+
+$(INTDIR)/%.o: $(PROJDIR)/%.cpp | $(INTDIR)
+	$(CXX) $(CXXFLAGS) -I$(PROJDIR) -o $@ $<
+
+$(INTDIR)/core_%.o: ../../src/%.cpp | $(INTDIR)
+	$(CXX) $(CXXFLAGS) -o $@ $<
 
 $(TARGET).prx: $(OBJS) $(INTDIR)/plugin_common.o
 	$(LD) $(GH_SDK)/build/crtprx.o $(OBJS) $(INTDIR)/plugin_common.o -o $(TARGET_ELF).elf $(LDFLAGS)

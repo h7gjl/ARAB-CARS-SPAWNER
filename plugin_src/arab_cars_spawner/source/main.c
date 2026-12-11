@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <string.h>
 #include "plugin_common.h"
+#include "menu_runtime_bridge.h"
 #include <GoldHEN.h>
 #include <orbis/Pad.h>
 
@@ -48,7 +49,19 @@ static int32_t sceGnmSubmitAndFlipCommandBuffers_hook(uint32_t count,
     uint32_t flipMode, int64_t flipArg)
 {
     if (!__atomic_exchange_n(&g_first_frame_logged, 1, __ATOMIC_ACQ_REL)) {
-        final_printf("[ARAB CARS SPAWNER] GNM frame-submit hook reached. Diagnostic only; no overlay rendering.\\n");
+        final_printf("[ARAB CARS SPAWNER] GNM frame-submit hook reached.\n");
+    }
+
+    /* Single consumer for the input-to-frame SPSC queue. State only; no drawing. */
+    uint32_t menu_events = arab_cars_menu_frame_tick();
+    if (menu_events != ARAB_CARS_MENU_EVENT_NONE) {
+        ArabCarsMenuView view;
+        if (arab_cars_menu_get_view(&view) == 0) {
+            uint32_t selected_row = view.selected_index < view.row_count ? view.selected_index : 0;
+            const char *selected_id = view.row_count ? view.rows[selected_row].id : "none";
+            final_printf("[ARAB CARS SPAWNER] menu event=0x%x open=%u selected=%u id=%s\n",
+                menu_events, view.is_open, view.selected_index, selected_id);
+        }
     }
 
     return HOOK_CONTINUE(sceGnmSubmitAndFlipCommandBuffers,
@@ -80,7 +93,6 @@ static void *input_worker(void *unused)
 
     int32_t user_id = -1;
     OrbisPadData state;
-    bool combo_was_down = false;
     bool user_service_initialized = false;
 
     g_user_module = sceKernelLoadStartModule("libSceUserService.sprx", 0, NULL, 0, NULL, NULL);
@@ -127,19 +139,11 @@ static void *input_worker(void *unused)
     NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: controller input monitor ready");
 
     while (!__atomic_load_n(&g_stop_requested, __ATOMIC_ACQUIRE)) {
-        bool combo_down = false;
-        if (pad_read_state(g_pad_handle, &state) == 0 && state.connected) {
-            const uint32_t required = ORBIS_PAD_BUTTON_TRIANGLE | ORBIS_PAD_BUTTON_SQUARE;
-            combo_down = (state.buttons & required) == required;
-        }
-
-        if (combo_down && !combo_was_down) {
-            NotifyStatic(TEX_ICON_SYSTEM,
-                "ARAB CARS: Triangle + Square detected. Menu rendering is the next stage.");
-            final_printf("[ARAB CARS SPAWNER] Triangle + Square detected.\n");
-        }
-
-        combo_was_down = combo_down;
+        uint32_t buttons = 0;
+        if (pad_read_state(g_pad_handle, &state) == 0 && state.connected)
+            buttons = state.buttons;
+        /* No consume mask is applied: there is no verified GTA input hook yet. */
+        (void)arab_cars_menu_input_update(buttons);
         sceKernelUsleep(50000);
     }
 
@@ -182,6 +186,15 @@ int32_t attr_public plugin_load(int32_t argc, const char *argv[])
         return 0;
     }
 
+    if (arab_cars_menu_initialize(
+            ORBIS_PAD_BUTTON_TRIANGLE, ORBIS_PAD_BUTTON_SQUARE,
+            ORBIS_PAD_BUTTON_UP, ORBIS_PAD_BUTTON_DOWN,
+            ORBIS_PAD_BUTTON_CROSS, ORBIS_PAD_BUTTON_CIRCLE) != 0) {
+        NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: menu runtime initialization failed");
+        final_printf("[ARAB CARS SPAWNER] menu runtime initialization failed.\n");
+        return 0;
+    }
+
     __atomic_store_n(&g_first_frame_logged, 0, __ATOMIC_RELEASE);
     HOOK32(sceGnmSubmitAndFlipCommandBuffers);
     g_frame_hook_installed = 1;
@@ -197,12 +210,13 @@ int32_t attr_public plugin_load(int32_t argc, const char *argv[])
             UNHOOK(sceGnmSubmitAndFlipCommandBuffers);
             g_frame_hook_installed = 0;
         }
+        arab_cars_menu_shutdown();
         return 0;
     }
 
     g_thread_started = 1;
     NotifyStatic(TEX_ICON_SYSTEM,
-        "ARAB CARS SPAWNER input test loaded. Triangle + Square detection only; no menu or car spawning yet.");
+        "ARAB CARS: menu input state connected. No overlay or car spawning yet.");
     return 0;
 }
 
@@ -220,6 +234,7 @@ int32_t attr_public plugin_unload(int32_t argc, const char *argv[])
         scePthreadJoin(g_input_thread, NULL);
         g_thread_started = 0;
     }
+    arab_cars_menu_shutdown();
 
     final_printf("[ARAB CARS SPAWNER] GoldHEN plugin_unload reached.\n");
     return 0;

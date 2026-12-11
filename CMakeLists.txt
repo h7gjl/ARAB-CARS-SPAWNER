@@ -10,6 +10,7 @@ add_library(arab_cars_core
     src/menu_controller.cpp
     src/menu_view_model.cpp
     src/menu_input_command_sink.cpp
+    src/menu_runtime_bridge.cpp
     src/vehicle_catalog.cpp
 )
 target_include_directories(arab_cars_core PUBLIC include)
@@ -34,6 +35,10 @@ if(ARAB_CARS_BUILD_TESTS)
     add_executable(arab_cars_menu_input_mapper_tests tests/menu_input_mapper_tests.cpp)
     target_link_libraries(arab_cars_menu_input_mapper_tests PRIVATE arab_cars_core)
     add_test(NAME arab_cars_menu_input_mapper_tests COMMAND arab_cars_menu_input_mapper_tests)
+
+    add_executable(arab_cars_menu_runtime_bridge_tests tests/menu_runtime_bridge_tests.cpp)
+    target_link_libraries(arab_cars_menu_runtime_bridge_tests PRIVATE arab_cars_core)
+    add_test(NAME arab_cars_menu_runtime_bridge_tests COMMAND arab_cars_menu_runtime_bridge_tests)
 
     add_executable(arab_cars_spawn_contract_tests tests/spawn_contract_tests.cpp)
     target_link_libraries(arab_cars_spawn_contract_tests PRIVATE arab_cars_core)
