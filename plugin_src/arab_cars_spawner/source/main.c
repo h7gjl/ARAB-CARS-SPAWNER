@@ -93,7 +93,7 @@ static void *input_worker(void *unused)
 
     while (!__atomic_load_n(&g_stop_requested, __ATOMIC_ACQUIRE)) {
         bool combo_down = false;
-        if (pad_read_state(g_pad_handle, &state) == 0) {
+        if (pad_read_state(g_pad_handle, &state) == 0 && state.connected) {
             const uint32_t required = ORBIS_PAD_BUTTON_TRIANGLE | ORBIS_PAD_BUTTON_SQUARE;
             combo_down = (state.buttons & required) == required;
         }
