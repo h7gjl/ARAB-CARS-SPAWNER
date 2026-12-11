@@ -137,3 +137,27 @@ https://github.com/h7gjl/ARAB-CARS-SPAWNER/blob/ps4-source-audit-and-host-tests/
 - EBOOT tests: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48791225941
 
 **حدود هذه المرحلة:** طبقة التحكم والطابور مترابطة ومختبرة على المضيف فقط. لم يتم ربطها بخيط PRX أو Hook إدخال اللعبة، وقناع الأزرار المعاد من mapper غير مطبق على مدخلات GTA. لا يوجد Overlay أو Spawn أو اختبار جهاز جديد، ولا يزال PKG النهائي محجوباً.
+
+
+## ربط مدخلات اليد بحالة القائمة داخل PRX — 11 ديسمبر 2026
+
+تم تنفيذ طبقة ربط فعلية بين PRX ومنطق القائمة المحمول:
+
+- أضيف `include/menu_runtime_bridge.h` كواجهة C ABI ثابتة بين ملف PRX المكتوب بـ C وطبقة C++.
+- أضيف `src/menu_runtime_bridge.cpp` لإنشاء حالة القائمة بأسماء السيارات الأربع المطلوبة، واستقبال عينات أزرار اليد، ودفع أوامرها عبر `GameCommandQueue<64>` إلى `MenuController`.
+- أصبح Hook إطار GNM الحالي مستهلكاً للطابور ويحدّث حالة القائمة، ويستطيع استخراج `ArabCarsMenuView` عبر واجهة C ABI. هذا تجهيز للـ renderer وليس رسماً فعلياً.
+- تم توصيل عينات `scePadReadState` بالـ mapper في خيط الإدخال.
+- أضيف اختبار تكامل `tests/menu_runtime_bridge_tests.cpp` يغطي دورة فتح القائمة والتنقل والتأكيد والرجوع وإغلاقها وأسماء المركبات.
+- تم تحديث Makefile ليترجم ملفات C وC++ ومصادر النواة المحمولة، وربط مكتبات libc++ وlibc++abi وlibunwind، وإضافة توافق `__errno_location` مع `__error` في بيئة Orbis.
+- تم تحديث فحوص بيئة البناء ومسارات CI حتى تعاد اختبارات PRX عند تعديل ملفات `src/` و`include/`.
+
+**التحقق الآلي على commit `eea063aa2d426325e6eca77697ef5d41ab0a1398`:**
+- Core validation: SUCCESS؛ اختبارات CTest عددها 6/6 ناجحة، بما فيها اختبار جسر C ABI.
+- GoldHEN PRX build: SUCCESS؛ تم تجميع C وC++ وربطهما وإنشاء `build/device/arab_cars_spawner.prx` ورفع أثر البناء.
+- EBOOT identity tool tests: SUCCESS.
+
+روابط النتائج:
+- PRX build: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48792825166
+- Core validation: https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48792825245
+
+**حدود ما تم إثباته:** البناء الآلي لا يثبت تحميل PRX على جهاز PS4. كما أن أزرار اليد تقرأ من خيط polling وتصل إلى حالة القائمة عبر الطابور، لكن قناع الاستهلاك لا يُطبّق على مدخلات GTA لعدم وجود Hook إدخال موثق. الـ GNM hook يستهلك الأوامر ويحدث نموذج القائمة فقط؛ لا يرسم أي بكسلات ولا يعرض Overlay. لا يوجد Spawn أو أصول سيارات أو PKG نهائي، ولم يتم اختبار هذا البناء على جهاز المستخدم.
