@@ -39,6 +39,7 @@
 
 ## تدقيقات إضافية
 
+- [Runtime paths comparison and delivery gates](RUNTIME_PATHS_AND_DELIVERY_GATES_AR.md)
 - [VOID-LUA / Velora runtime research](VOID_LUA_RUNTIME_RESEARCH_AR.md)
 - [Velora and GoldHEN compatibility gate](VELORA_COMPATIBILITY_GATE_AR.md)
 - [Alternative RTM tool audit](ALTERNATIVE_RT_TOOL_AUDIT_AR.md)
