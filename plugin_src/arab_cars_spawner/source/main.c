@@ -1,20 +1,145 @@
 #include <stdint.h>
+#include <stdbool.h>
 #include "plugin_common.h"
+#include <orbis/Pad.h>
 
 attr_public const char *g_pluginName = "arab_cars_spawner";
-attr_public const char *g_pluginDesc = "Arabic vehicle menu bootstrap for GTA V Story Mode";
+attr_public const char *g_pluginDesc = "Arabic vehicle menu input bootstrap for GTA V Story Mode";
 attr_public const char *g_pluginAuth = "Noor Al-Din Ahmad Al-Salayta";
-attr_public uint32_t g_pluginVersion = 0x00000100;
+attr_public uint32_t g_pluginVersion = 0x00000101;
+
+typedef int32_t (*UserServiceInitializeFn)(void *);
+typedef int32_t (*UserServiceGetInitialUserFn)(int32_t *);
+typedef int32_t (*UserServiceTerminateFn)(void);
+typedef int32_t (*PadInitFn)(void);
+typedef int32_t (*PadOpenFn)(int32_t, int32_t, int32_t, void *);
+typedef int32_t (*PadReadStateFn)(int32_t, OrbisPadData *);
+typedef int32_t (*PadCloseFn)(int32_t);
+
+static volatile int g_stop_requested = 0;
+static int g_thread_started = 0;
+static OrbisPthread g_input_thread;
+static int g_pad_handle = -1;
+static int g_pad_module = -1;
+static int g_user_module = -1;
+
+static int resolve_symbol(int module, const char *name, void **out)
+{
+    if (module < 0 || !out)
+        return -1;
+    *out = NULL;
+    return sceKernelDlsym(module, name, out);
+}
+
+static void *input_worker(void *unused)
+{
+    (void)unused;
+
+    UserServiceInitializeFn user_init = NULL;
+    UserServiceGetInitialUserFn get_initial_user = NULL;
+    UserServiceTerminateFn user_terminate = NULL;
+    PadInitFn pad_init = NULL;
+    PadOpenFn pad_open = NULL;
+    PadReadStateFn pad_read_state = NULL;
+    PadCloseFn pad_close = NULL;
+
+    int32_t user_id = -1;
+    OrbisPadData state;
+    bool combo_was_down = false;
+    bool user_service_initialized = false;
+
+    g_user_module = sceKernelLoadStartModule("libSceUserService.sprx", 0, NULL, 0, NULL, NULL);
+    if (g_user_module < 0 ||
+        resolve_symbol(g_user_module, "sceUserServiceInitialize", (void **)&user_init) != 0 ||
+        resolve_symbol(g_user_module, "sceUserServiceGetInitialUser", (void **)&get_initial_user) != 0 ||
+        resolve_symbol(g_user_module, "sceUserServiceTerminate", (void **)&user_terminate) != 0) {
+        NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: user service symbols unavailable");
+        return NULL;
+    }
+
+    if (user_init(NULL) == 0)
+        user_service_initialized = true;
+
+    if (get_initial_user(&user_id) != 0 || user_id < 0) {
+        NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: could not identify active PS4 user");
+        if (user_service_initialized && user_terminate)
+            user_terminate();
+        return NULL;
+    }
+
+    g_pad_module = sceKernelLoadStartModule("libScePad.sprx", 0, NULL, 0, NULL, NULL);
+    if (g_pad_module < 0 ||
+        resolve_symbol(g_pad_module, "scePadInit", (void **)&pad_init) != 0 ||
+        resolve_symbol(g_pad_module, "scePadOpen", (void **)&pad_open) != 0 ||
+        resolve_symbol(g_pad_module, "scePadReadState", (void **)&pad_read_state) != 0 ||
+        resolve_symbol(g_pad_module, "scePadClose", (void **)&pad_close) != 0) {
+        NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: controller API unavailable");
+        if (user_service_initialized && user_terminate)
+            user_terminate();
+        return NULL;
+    }
+
+    /* In a game process the pad service may already be initialized. */
+    (void)pad_init();
+    g_pad_handle = pad_open(user_id, ORBIS_PAD_PORT_TYPE_STANDARD, 0, NULL);
+    if (g_pad_handle < 0) {
+        NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: could not open controller 1");
+        if (user_service_initialized && user_terminate)
+            user_terminate();
+        return NULL;
+    }
+
+    NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: controller input monitor ready");
+
+    while (!g_stop_requested) {
+        bool combo_down = false;
+        if (pad_read_state(g_pad_handle, &state) == 0 && state.connected) {
+            const uint32_t required = ORBIS_PAD_BUTTON_TRIANGLE | ORBIS_PAD_BUTTON_SQUARE;
+            combo_down = (state.buttons & required) == required;
+        }
+
+        if (combo_down && !combo_was_down) {
+            NotifyStatic(TEX_ICON_SYSTEM,
+                "ARAB CARS: Triangle + Square detected. Menu rendering is the next stage.");
+            final_printf("[ARAB CARS SPAWNER] Triangle + Square detected.\n");
+        }
+
+        combo_was_down = combo_down;
+        sceKernelUsleep(50000);
+    }
+
+    if (g_pad_handle >= 0 && pad_close)
+        pad_close(g_pad_handle);
+    g_pad_handle = -1;
+
+    if (user_service_initialized && user_terminate)
+        user_terminate();
+
+    return NULL;
+}
 
 int32_t attr_public plugin_load(int32_t argc, const char *argv[])
 {
     (void)argc;
     (void)argv;
 
+    g_stop_requested = 0;
+    g_thread_started = 0;
+
     final_printf("[ARAB CARS SPAWNER] GoldHEN plugin_load reached.\n");
     final_printf("[ARAB CARS SPAWNER] Target title: CUSA00419.\n");
+
+    int32_t result = scePthreadCreate(&g_input_thread, NULL, input_worker, NULL,
+        "arab_cars_input");
+    if (result != 0) {
+        NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: failed to start controller monitor");
+        final_printf("[ARAB CARS SPAWNER] scePthreadCreate failed: %d\n", result);
+        return 0;
+    }
+
+    g_thread_started = 1;
     NotifyStatic(TEX_ICON_SYSTEM,
-        "ARAB CARS SPAWNER loaded. This is a bootstrap build; overlay and vehicle spawning are not implemented yet.");
+        "ARAB CARS SPAWNER input test loaded. Triangle + Square detection only; no menu or car spawning yet.");
     return 0;
 }
 
@@ -22,6 +147,12 @@ int32_t attr_public plugin_unload(int32_t argc, const char *argv[])
 {
     (void)argc;
     (void)argv;
+
+    g_stop_requested = 1;
+    if (g_thread_started) {
+        scePthreadJoin(g_input_thread, NULL);
+        g_thread_started = 0;
+    }
 
     final_printf("[ARAB CARS SPAWNER] GoldHEN plugin_unload reached.\n");
     return 0;
