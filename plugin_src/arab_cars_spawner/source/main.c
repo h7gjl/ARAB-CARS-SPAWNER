@@ -16,7 +16,7 @@ typedef int32_t (*PadOpenFn)(int32_t, int32_t, int32_t, void *);
 typedef int32_t (*PadReadStateFn)(int32_t, OrbisPadData *);
 typedef int32_t (*PadCloseFn)(int32_t);
 
-static volatile int g_stop_requested = 0;
+static int __atomic_store_n(&g_stop_requested, 0, __ATOMIC_RELEASE);
 static int g_thread_started = 0;
 static OrbisPthread g_input_thread;
 static int g_pad_handle = -1;
@@ -91,9 +91,9 @@ static void *input_worker(void *unused)
 
     NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: controller input monitor ready");
 
-    while (!g_stop_requested) {
+    while (!__atomic_load_n(&g_stop_requested, __ATOMIC_ACQUIRE)) {
         bool combo_down = false;
-        if (pad_read_state(g_pad_handle, &state) == 0 && state.connected) {
+        if (pad_read_state(g_pad_handle, &state) == 0) {
             const uint32_t required = ORBIS_PAD_BUTTON_TRIANGLE | ORBIS_PAD_BUTTON_SQUARE;
             combo_down = (state.buttons & required) == required;
         }
@@ -148,7 +148,7 @@ int32_t attr_public plugin_unload(int32_t argc, const char *argv[])
     (void)argc;
     (void)argv;
 
-    g_stop_requested = 1;
+    __atomic_store_n(&g_stop_requested, 1, __ATOMIC_RELEASE);
     if (g_thread_started) {
         scePthreadJoin(g_input_thread, NULL);
         g_thread_started = 0;
