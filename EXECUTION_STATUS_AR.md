@@ -36,14 +36,18 @@ https://github.com/h7gjl/ARAB-CARS-SPAWNER/actions/runs/48702335161
 التقرير التفصيلي:
 https://github.com/h7gjl/ARAB-CARS-SPAWNER/blob/ps4-source-audit-and-host-tests/EXPULSION_V7_REFERENCE_AUDIT_AR.md
 
+تدقيق VOID:
+https://github.com/h7gjl/ARAB-CARS-SPAWNER/blob/ps4-source-audit-and-host-tests/VOID_VEHICLE_SPAWNER_AUDIT_AR.md
+
 ## ما اكتشفناه في البحث عن مسارات جاهزة
 - توجد قوائم PS4 منشورة تدّعي دعم GTA V 1.57 وCUSA00419، مثل Crystalis وExpulsion وCyprus؛ وجود الحزمة لا يثبت وجود مستدعي سيارات مخصصة أو دعم موديلاتنا الأربع: https://ikaam.fr/ModMenu
 - دليل تحويل السيارات الأكثر تفصيلاً الذي عثرنا عليه يحدد هدف PS4 باسم CUSA00411 01.57 فقط، ويتطلب قوالب من ملفات اللعبة نفسها. لا يجوز استخدامه كأنه يدعم CUSA00419: https://github.com/RaringM/ps5-gtav-menu/blob/main/docs/pack-author-guide.md
-- مستدعي VOID-LUA الموصوف في README يتعامل مع model names التي يستطيع محرك اللعبة تحميلها، لكن لا يثبت وجود موديلات خارجية أو طريقة تسجيلها في ملفات اللعبة. كما أن هوية ملف Velora المطلوب وترخيص VOID لم يُحسما بعد.
+- VOID-LUA يصف مسار Spawn غير متزامن داخل runtime محدد (Velora Lua 5.3)، ويتحقق من صلاحية model name ثم يطلب تحميله وينشئ المركبة. لكنه مرتبط ببصمة beta Velora(4) وعناوين ذاكرة محددة؛ لا يوجد ترخيص واضح في README، ولم نتمكن من جلب ملف Lua نفسه لمراجعة الشيفرة. بصمة Velora 1.5 المستقلة المنشورة لا تثبت أنها نسخة beta(4) المطلوبة. كما أن هذا المسار لا يثبت توفر موديلات السيارات الأربع أو تحميل أصول Add-on خارجية.
 
 ## ما لم ينفذ
 - Overlay عربي حقيقي داخل GTA.
 - ربط واجهة Lua بـ runtime مثبت على جهاز المستخدم.
+- اعتماد runtime Spawn مرخص ومحدد البصمة؛ VOID مرجع بحثي فقط حالياً.
 - native invoker / game-thread bridge موثق ومختبر على CUSA00419 الفعلي.
 - Spawn حقيقي متصل بالقائمة.
 - ملفات PS4 للسيارات: Land Cruiser 300 وPatrol وHilux وG63.
