@@ -161,8 +161,32 @@ int32_t attr_public plugin_load(int32_t argc, const char *argv[])
     __atomic_store_n(&g_stop_requested, 0, __ATOMIC_RELEASE);
     g_thread_started = 0;
 
-    final_printf("[ARAB CARS SPAWNER] GoldHEN plugin_load reached.\n");
-    final_printf("[ARAB CARS SPAWNER] Target title: CUSA00419.\n");
+    final_printf("[ARAB CARS SPAWNER] GoldHEN plugin_load reached.\\n");
+
+    struct proc_info proc;
+    memset(&proc, 0, sizeof(proc));
+    if (sys_sdk_proc_info(&proc) != 0) {
+        NotifyStatic(TEX_ICON_SYSTEM, "ARAB CARS: cannot verify running title; plugin left inactive");
+        final_printf("[ARAB CARS SPAWNER] process metadata unavailable; refusing to hook.\\n");
+        return 0;
+    }
+
+    final_printf("[ARAB CARS SPAWNER] Process title=%s version=%s name=%s\\n",
+        proc.titleid, proc.version, proc.name);
+
+    if (strcmp(proc.titleid, "CUSA00419") != 0 ||
+        strcmp(proc.version, "01.57") != 0) {
+        NotifyStatic(TEX_ICON_SYSTEM,
+            "ARAB CARS: target mismatch. Requires GTA V CUSA00419 01.57.");
+        final_printf("[ARAB CARS SPAWNER] target mismatch; hook not installed.\\n");
+        return 0;
+    }
+
+    __atomic_store_n(&g_first_frame_logged, 0, __ATOMIC_RELEASE);
+    HOOK32(sceGnmSubmitAndFlipCommandBuffers);
+    g_frame_hook_installed = 1;
+    NotifyStatic(TEX_ICON_SYSTEM,
+        "ARAB CARS: CUSA00419 01.57 detected; diagnostic frame hook installed.");
 
     int32_t result = scePthreadCreate(&g_input_thread, NULL, input_worker, NULL,
         "arab_cars_input");
