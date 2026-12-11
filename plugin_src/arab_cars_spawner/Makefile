@@ -19,7 +19,7 @@ PROJDIR      := source
 INTDIR       := build
 COMMON_DIR   := ../../common
 
-LIBS := -lSceLibcInternal -lGoldHEN_Hook -lkernel -lSceSysmodule
+LIBS := -lSceLibcInternal -lSceGnmDriver -lGoldHEN_Hook -lkernel -lSceSysmodule
 EXTRAFLAGS := $(DEBUG_FLAGS) $(LOG_TYPE) -Wall
 
 CFILES := $(wildcard $(PROJDIR)/*.c)
