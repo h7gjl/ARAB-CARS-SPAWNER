@@ -31,6 +31,10 @@ check-ps4-env:
 	@test -f "$(GOLDHEN_SDK)/Makefile" || (echo "ERROR: GoldHEN SDK Makefile missing." >&2; exit 2)
 	@test -f "$(GOLDHEN_SDK)/crt/crtprx.c" || (echo "ERROR: GoldHEN SDK crtprx.c missing." >&2; exit 2)
 	@command -v clang >/dev/null 2>&1 || (echo "ERROR: clang missing." >&2; exit 2)
+	@command -v clang++ >/dev/null 2>&1 || (echo "ERROR: clang++ missing." >&2; exit 2)
+	@test -f "$(OO_PS4_TOOLCHAIN)/lib/libc++.a" || (echo "ERROR: OpenOrbis libc++.a missing." >&2; exit 2)
+	@test -f "$(OO_PS4_TOOLCHAIN)/lib/libc++abi.a" || (echo "ERROR: OpenOrbis libc++abi.a missing." >&2; exit 2)
+	@test -f "$(OO_PS4_TOOLCHAIN)/lib/libunwind.a" || (echo "ERROR: OpenOrbis libunwind.a missing." >&2; exit 2)
 	@command -v ld.lld >/dev/null 2>&1 || (echo "ERROR: ld.lld missing." >&2; exit 2)
 
 device-prx: check-ps4-env

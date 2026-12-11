@@ -5,7 +5,10 @@ on:
     branches: [ps4-source-audit-and-host-tests]
     paths:
       - "plugin_src/**"
+      - "include/**"
+      - "src/**"
       - "common/**"
+      - "CMakeLists.txt"
       - "Makefile"
       - ".github/workflows/ps4-prx-build.yml"
   pull_request:
