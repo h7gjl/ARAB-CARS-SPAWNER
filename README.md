@@ -75,3 +75,4 @@ make device-prx
 - [Expulsion V7.0 reference audit for CUSA00419](EXPULSION_V7_REFERENCE_AUDIT_AR.md)
 - [Velora 1.5 and VOID-LUA technical audit](VELORA_VOID_AUDIT_AR.md)
 - [VOID vehicle spawner function audit](VOID_VEHICLE_SPAWNER_AUDIT_AR.md)
+- [Stock vehicle fallback candidates](STOCK_VEHICLE_CANDIDATES_AR.md)
