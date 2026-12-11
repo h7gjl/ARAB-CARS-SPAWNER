@@ -23,6 +23,11 @@
 - [DEVICE_STATUS_AR.md](DEVICE_STATUS_AR.md)
 - [INSTALL_STATUS_AR.md](INSTALL_STATUS_AR.md)
 
+## تدقيقات إضافية
+
+- [VOID-LUA / Velora runtime research](VOID_LUA_RUNTIME_RESEARCH_AR.md)
+- [Alternative RTM tool audit](ALTERNATIVE_RT_TOOL_AUDIT_AR.md)
+
 ## البناء
 ```sh
 make host-test
