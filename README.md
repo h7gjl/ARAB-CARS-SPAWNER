@@ -16,7 +16,7 @@
 ## الحالة الحالية
 الـ PRX الحالي **اختبار إدخال فقط**. لا يرسم Overlay ولا يفتح قائمة داخل اللعبة ولا يستدعي مركبات. آخر بناء ناجح حجمه 4,046 بايت.
 
-**لا يوجد PKG نهائي.** لا يوجد حتى الآن native invoker أو frame hook مثبت لنسخة CUSA00419 1.57، ولا ملفات المركبات المطلوبة، ولا تطبيق PS4/GP4.
+**لا يوجد PKG نهائي.** لا يوجد حتى الآن native invoker أو frame hook مثبت لنسخة CUSA00419 1.57، ولا ملفات المركبات المطلوبة، ولا تطبيق PS4/GP4. توجد الآن دراسة موثقة لمسار GNM hook من أمثلة GoldHEN الرسمية، لكنها ليست تنفيذ Overlay ولا تثبت توافق إصدار جهازك.
 
 ## آخر بناء آلي موثّق
 - Commit: `371b570ecbbd7759cd8f7de15714bf033df6a3e0`
@@ -36,6 +36,7 @@
 - [VOID-LUA / Velora runtime research](VOID_LUA_RUNTIME_RESEARCH_AR.md)
 - [Velora and GoldHEN compatibility gate](VELORA_COMPATIBILITY_GATE_AR.md)
 - [Alternative RTM tool audit](ALTERNATIVE_RT_TOOL_AUDIT_AR.md)
+- [Graphics hook research and CUSA00419 integration gates](GRAPHICS_HOOK_RESEARCH_AR.md)
 
 ## البناء
 ```sh
@@ -55,6 +56,9 @@ make device-prx
 - واجهة مستقبلية: Cyber أسود وأزرق، Compact، عربية
 - الاختصار: مثلث + مربع
 - Story Mode فقط
+
+## تنبيه التوافق
+ملاحظات إصدار GoldHEN v2.4b18 الرسمية تسرد دعماً حتى Firmware 11.00؛ Firmware 12.52 غير مذكور ضمن القائمة المنشورة. لذلك لا نعلن توافق إعداد 12.52 قبل التحقق الفعلي.
 
 ## تنبيه
 لا تفعّل الإضافة على جهازك على أنها مود منيو نهائي. نجاح البناء لا يثبت التوافق أو التشغيل على PS4. لا تستخدمها في GTA Online.
