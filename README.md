@@ -43,6 +43,7 @@
 - [Velora and GoldHEN compatibility gate](VELORA_COMPATIBILITY_GATE_AR.md)
 - [Alternative RTM tool audit](ALTERNATIVE_RT_TOOL_AUDIT_AR.md)
 - [Graphics hook research and CUSA00419 integration gates](GRAPHICS_HOOK_RESEARCH_AR.md)
+- [Script-thread reference audit and US port boundary](SCRIPT_THREAD_REFERENCE_AUDIT_AR.md)
 - [Script-thread rendering architecture and US/EU target boundary](SCRIPT_THREAD_RENDERING_RESEARCH_AR.md)
 
 ## البناء
