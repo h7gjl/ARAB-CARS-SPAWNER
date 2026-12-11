@@ -1,0 +1,13 @@
+{
+  "name": "ARAB CARS SPAWNER",
+  "short_name": "ACS",
+  "description": "كتالوج المركبات العربي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050b14",
+  "theme_color": "#07111f",
+  "icons": []
+}
