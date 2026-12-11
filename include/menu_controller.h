@@ -13,7 +13,7 @@ class MenuController {
 public:
     explicit MenuController(MenuModel& model) noexcept : model_(model) {}
 
-    bool process(const GameCommand& command) noexcept;
+    bool process(const GameCommand& command);
     bool is_open() const noexcept { return open_; }
     const std::string& last_confirmed_id() const noexcept { return last_confirmed_id_; }
     void clear_confirmation() noexcept { last_confirmed_id_.clear(); }
