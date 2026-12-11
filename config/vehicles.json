@@ -1,0 +1,39 @@
+{
+  "catalog_version": 1,
+  "display_mode": "compact",
+  "theme": "cyber",
+  "vehicles": [
+    {
+      "id": "toyota_land_cruiser_300",
+      "name_ar": "تويوتا لاندكروزر 300",
+      "manufacturer": "Toyota",
+      "category": "SUV",
+      "model_asset": null,
+      "asset_status": "not_included"
+    },
+    {
+      "id": "nissan_patrol",
+      "name_ar": "نيسان باترول",
+      "manufacturer": "Nissan",
+      "category": "SUV",
+      "model_asset": null,
+      "asset_status": "not_included"
+    },
+    {
+      "id": "toyota_hilux",
+      "name_ar": "تويوتا هايلكس",
+      "manufacturer": "Toyota",
+      "category": "Pickup",
+      "model_asset": null,
+      "asset_status": "not_included"
+    },
+    {
+      "id": "mercedes_g63",
+      "name_ar": "مرسيدس G63",
+      "manufacturer": "Mercedes-Benz",
+      "category": "SUV",
+      "model_asset": null,
+      "asset_status": "not_included"
+    }
+  ]
+}
