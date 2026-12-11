@@ -45,6 +45,7 @@ make host-test
 
 ## تقارير التدقيق
 - [حالة التنفيذ الفعلية](EXECUTION_STATUS_AR.md)
+- [مسارات التنفيذ وبوابات التسليم](RUNTIME_PATHS_AND_DELIVERY_GATES_AR.md)
 - [سياسة ملفات السيارات الأصلية المطلوبة](EXACT_VEHICLE_ASSET_POLICY_AR.md)
 - [بوابة توافق النظام وتحديث اللعبة](FIRMWARE_AND_GAME_UPDATE_COMPATIBILITY_GATE_AR.md)
 - [تدقيق تحويل سيارات PS4 عبر NeoGen](NEOGEN_PS4_VEHICLE_CONVERSION_AUDIT_AR.md)
