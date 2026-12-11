@@ -6,7 +6,7 @@ BUILD_DIR ?= build/host
 BUILD_TYPE ?= Release
 PLUGIN_DIR := plugin_src/arab_cars_spawner
 
-.PHONY: help host-configure host-build host-test check-ps4-env device-prx pkg clean
+.PHONY: help validate-catalog host-configure host-build host-test check-ps4-env device-prx pkg clean
 
 help:
 	@echo "host-test      Build and run portable host tests"
