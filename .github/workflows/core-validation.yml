@@ -2,7 +2,7 @@ name: Core validation
 
 on:
   push:
-    branches: [main]
+    branches: [main, ps4-source-audit-and-host-tests]
   pull_request:
     branches: [main]
   workflow_dispatch:
