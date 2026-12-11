@@ -1,0 +1,31 @@
+{
+  "product": "Arab Cars Spawner",
+  "edition": "Ultimate",
+  "target": {
+    "platform": "PS4",
+    "title_id": "CUSA00419",
+    "game": "GTA V",
+    "game_update": "1.57",
+    "mode": "Story Mode"
+  },
+  "installer": {
+    "pkg_role": "install_and_configure",
+    "plugin_relative_path": "plugins/arab_cars_spawner.prx",
+    "goldhen_plugin_directory": "/data/GoldHEN/plugins/",
+    "goldhen_config": "/data/GoldHEN/plugins.ini",
+    "title_section": "[CUSA00419]",
+    "backup_config_before_edit": true,
+    "verify_payload_before_configure": true,
+    "rollback_on_failure": true
+  },
+  "payload": {
+    "plugin": {
+      "file": "arab_cars_spawner.prx",
+      "status": "not_built"
+    },
+    "vehicle_assets": {
+      "status": "not_included"
+    }
+  },
+  "release_status": "design_only"
+}
