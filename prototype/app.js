@@ -81,10 +81,11 @@ function render() {
   root.innerHTML = rows.length
     ? rows.map(vehicle => {
         const isFavorite = favorites.has(vehicle.id);
-        return `<article class="vehicle" data-id="${vehicle.id}" tabindex="0">
+        const safeId = escapeHtml(vehicle.id);
+        return `<article class="vehicle" data-id="${safeId}" tabindex="0" role="button" aria-label="تفاصيل ${escapeHtml(vehicle.name)}">
           <div class="vehicle-top">
-            <span>ACS / ${vehicle.category}</span>
-            <button class="star ${isFavorite ? "on" : ""}" data-fav="${vehicle.id}" aria-label="تبديل المفضلة">${isFavorite ? "★" : "☆"}</button>
+            <span>ACS / ${escapeHtml(vehicle.category)}</span>
+            <button class="star ${isFavorite ? "on" : ""}" data-fav="${safeId}" aria-label="تبديل المفضلة">${isFavorite ? "★" : "☆"}</button>
           </div>
           <div class="vehicle-icon" aria-hidden="true">${vehicle.icon}</div>
           <h4>${escapeHtml(vehicle.name)}</h4>
@@ -121,6 +122,11 @@ function openDetails(id) {
   selected = id;
   document.querySelector("#detailName").textContent = vehicle.name;
   document.querySelector("#detailMeta").textContent = vehicle.brand + " · " + vehicle.type;
+  const assetStatus = document.querySelector("#detailAssetStatus");
+  assetStatus.textContent = vehicle.assetStatus === "verified"
+    ? "ملف المركبة متحقق منه"
+    : "ملف المركبة غير مرفق — العرض في الكتالوج فقط";
+  assetStatus.dataset.available = vehicle.assetStatus === "verified" ? "true" : "false";
   document.querySelector("#details").showModal();
   updateFavoriteButton();
 }
