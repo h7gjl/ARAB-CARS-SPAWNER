@@ -38,3 +38,18 @@
 - INSTALL V7: https://whatwhatboy.com/downloads/console-ready/expulsion-v7-ready/INSTALL.txt
 - Lua API v1: https://whatwhatboy.com/downloads/console-ready/expulsion-v7-ready/PS4/data/Expulsion/LUA-Scripts/API.md
 - أرشيف الملفات: https://whatwhatboy.com/console/ps4/archive-files.html
+
+
+## تدقيق سكربت المركبات المرفق — 11 ديسمبر 2026
+
+تمت قراءة `LushModzFunV1Menu.lua` وملف README المرافق من ملفات الحزمة المنشورة:
+- صفحة Vehicle Arcade لا تحتوي مستدعي مركبات؛ تحتوي Vehicle Hop وForward Boost وPaint Roulette وPit Stop وRight Side Up، وكلها تنفذ `a.fun(id,power)` على المركبة الحالية.
+- صفحة Animal Rides تستدعي ستة حيوانات فقط عبر `a.mount_start`، ولا علاقة لها بسيارات المستخدم المطلوبة.
+- لا توجد أسماء موديلات سيارات ولا اختيار مركبة ولا Spawn في هذا السكربت.
+- فيديو إطلاق V7 يعلن 104 مركبات معدلة، لكن لم نعثر في الملفات التي فُحصت على قائمة أسماء لهذه المركبات أو دليل يثبت وجود السيارات الأربع المطلوبة.
+- بيان الحزمة يعرض ملفات PRX وLua وAPI والتراخيص؛ ولا يثبت أصول PS4 للاندكروزر 300 والباترول والهايلكس والـ G63.
+
+النتيجة: إعلان 104 مركبات لا يكفي كدليل تقني. Expulsion V7 يبقى مرجعاً لواجهة Lua وبعض وظائف المركبة الحالية، وليس مصدراً مثبتاً للسيارات الأربع أو محرك Spawn لها.
+
+التقرير التفصيلي:
+https://github.com/h7gjl/ARAB-CARS-SPAWNER/blob/ps4-source-audit-and-host-tests/EXPULSION_V7_VEHICLE_CONTENT_AUDIT_AR.md
