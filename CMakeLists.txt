@@ -11,7 +11,7 @@ add_library(arab_cars_core
     src/input_chord.cpp
     src/catalog_loader.cpp
 )
-target_include_directories(arab_cars_core PUBLIC include)
+target_include_directories(arab_cars_core PUBLIC include PRIVATE third_party/picojson)
 
 option(ARAB_CARS_BUILD_TESTS "Build host-side core tests" ON)
 if(ARAB_CARS_BUILD_TESTS)
