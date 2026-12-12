@@ -8,13 +8,17 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(arab_cars_core
     src/menu_model.cpp
     src/vehicle_catalog.cpp
+    src/input_chord.cpp
 )
 target_include_directories(arab_cars_core PUBLIC include)
 
 option(ARAB_CARS_BUILD_TESTS "Build host-side core tests" ON)
 if(ARAB_CARS_BUILD_TESTS)
     enable_testing()
-    add_executable(arab_cars_core_tests tests/core_tests.cpp)
-    target_link_libraries(arab_cars_core_tests PRIVATE arab_cars_core)
-    add_test(NAME arab_cars_core_tests COMMAND arab_cars_core_tests)
+    foreach(t core_tests chord_tests joaat_tests)
+        add_executable(arab_cars_${t} tests/${t}.cpp)
+        target_include_directories(arab_cars_${t} PRIVATE tests)
+        target_link_libraries(arab_cars_${t} PRIVATE arab_cars_core)
+        add_test(NAME arab_cars_${t} COMMAND arab_cars_${t})
+    endforeach()
 endif()
