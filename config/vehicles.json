@@ -9,7 +9,8 @@
       "manufacturer": "Toyota",
       "category": "SUV",
       "model_asset": null,
-      "asset_status": "not_included"
+      "base_model": null,
+      "asset_status": "stand_in"
     },
     {
       "id": "nissan_patrol",
@@ -17,7 +18,8 @@
       "manufacturer": "Nissan",
       "category": "SUV",
       "model_asset": null,
-      "asset_status": "not_included"
+      "base_model": null,
+      "asset_status": "stand_in"
     },
     {
       "id": "toyota_hilux",
@@ -25,7 +27,8 @@
       "manufacturer": "Toyota",
       "category": "Pickup",
       "model_asset": null,
-      "asset_status": "not_included"
+      "base_model": null,
+      "asset_status": "stand_in"
     },
     {
       "id": "mercedes_g63",
@@ -33,7 +36,8 @@
       "manufacturer": "Mercedes-Benz",
       "category": "SUV",
       "model_asset": null,
-      "asset_status": "not_included"
+      "base_model": null,
+      "asset_status": "stand_in"
     }
   ]
 }
