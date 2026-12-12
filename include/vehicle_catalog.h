@@ -9,6 +9,8 @@ struct Vehicle {
     std::string manufacturer;
     std::string category;
     std::string model_asset;
+    std::string base_model;
+    std::string asset_status;
 };
 
 class VehicleCatalog {
